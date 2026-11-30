@@ -13,6 +13,8 @@ import { MemberForm } from './MemberForm';
 import dynamic from 'next/dynamic';
 import { Input } from 'shared/ui/form-input';
 import { ImageInput } from 'shared/ui/image-input';
+
+import { toast } from 'sonner';
 // CloudFlare Workers 환경에서는 3MIB로 제한되므로, 동적 임포트로 최적화
 const MarkdownEditor = dynamic(() => import('shared/ui/markdown-editor').then((mod) => mod.MarkdownEditor), {
   ssr: false,
@@ -138,6 +140,10 @@ export const ProjectForm = ({ initialData }: { initialData?: Project }) => {
       <form
         onSubmit={(e) => {
           e.preventDefault();
+          if (!appIconValue || !thumbnailValue) {
+            toast.error('앱 아이콘과 썸네일을 모두 등록해주세요.');
+            return;
+          }
           submit(form, deletedImageIds);
         }}
         className="space-y-8"
