@@ -13,7 +13,7 @@ export function AnimationButton({ children, className, ...props }: { children: R
         className="pointer-events-none absolute inset-[-200%] z-0 bg-[conic-gradient(from_0deg,transparent_70%,var(--color-brand-secondary)_85%,var(--color-brand-secondary-light)_95%,#ffffff_100%)]"
       />
       <div
-        className={`${className} bg-background-surface group-hover:bg-surface-elevated relative flex items-center justify-center rounded-[60px] px-3.5 py-2 transition-colors duration-300 sm:px-8 sm:py-4`}
+        className={`${className} bg-surface-default group-hover:bg-surface-elevated relative flex items-center justify-center rounded-[60px] px-3.5 py-2 transition-colors duration-300 sm:px-8 sm:py-4`}
       >
         {children}
       </div>

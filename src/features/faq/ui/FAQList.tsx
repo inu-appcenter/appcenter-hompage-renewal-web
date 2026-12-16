@@ -26,7 +26,7 @@ export const FAQList = ({ data }: { data: Faq[] }) => {
             aria-label={`FAQ 카테고리 ${category} 선택`}
             key={category}
             className={`relative cursor-pointer rounded-2xl text-[1rem]/4 font-bold transition-all duration-300 sm:text-2xl/6 ${
-              selectedCategory === category ? 'text-brand-primary-cta' : 'text-custom-gray-200 hover:text-brand-primary-light'
+              selectedCategory === category ? 'text-brand-primary-cta' : 'text-fg-tertiary hover:text-brand-primary-light'
             }`}
             onClick={() => handleCategoryChange(category)}
           >
@@ -92,7 +92,7 @@ const FAQItem = ({ data, isOpen, onToggle }: FAQItemProps) => {
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={contentId}
-        className="text-custom-gray-200 group-hover:text-brand-primary-light bg-surface-elevated flex w-full cursor-pointer flex-row items-center justify-between gap-2 rounded-lg px-5 py-4 text-left sm:rounded-2xl"
+        className="text-fg-tertiary group-hover:text-brand-primary-light bg-surface-elevated flex w-full cursor-pointer flex-row items-center justify-between gap-2 rounded-lg px-5 py-4 text-left sm:rounded-2xl"
       >
         <span className="text-[1rem]/6 transition-colors sm:text-xl/7">
           <span className="text-[28px]/7 font-bold">Q.</span> {data.question}

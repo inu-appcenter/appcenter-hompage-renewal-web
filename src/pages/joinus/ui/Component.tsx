@@ -13,10 +13,10 @@ export function RecruitmentCard({ data, isActive, source }: { data: RecruitmentL
     <Link
       href={`/joinus/${data.id}`}
       onClick={() => Mixpanel.track(MIXPANEL_EVENTS.RECRUITMENT_CARD_CLICK, { recruitmentId: data.id, title: data.title, status: data.status, source })}
-      className={`bg-background relative flex h-full flex-col gap-1 overflow-hidden rounded-lg border p-4 transition-all duration-500 sm:gap-4 sm:rounded-xl sm:border-2 sm:px-6 sm:py-5 ${
+      className={`bg-surface-base relative flex h-full flex-col gap-1 overflow-hidden rounded-lg border p-4 transition-all duration-500 sm:gap-4 sm:rounded-xl sm:border-2 sm:px-6 sm:py-5 ${
         isActive
-          ? 'border-brand-primary-cta bg-custom-black -translate-y-2 shadow-[0px_0px_20px_0px_#57FF8544]'
-          : 'border-custom-gray-600 hover:border-brand-primary-cta hover:bg-custom-black hover:-translate-y-2 hover:shadow-[0px_0px_20px_0px_#57FF8544]'
+          ? 'border-brand-primary-cta bg-surface-card -translate-y-2 shadow-[0px_0px_20px_0px_#57FF8544]'
+          : 'border-line-subtle hover:border-brand-primary-cta hover:bg-surface-card hover:-translate-y-2 hover:shadow-[0px_0px_20px_0px_#57FF8544]'
       } `}
     >
       {data.thumbnail ? (
@@ -32,7 +32,7 @@ export function RecruitmentCard({ data, isActive, source }: { data: RecruitmentL
           className="aspect-square h-auto w-full rounded-md object-cover object-top sm:aspect-square sm:rounded-xl"
         />
       ) : (
-        <div className="bg-background flex aspect-square w-full items-center justify-center rounded-md p-4 sm:rounded-xl">
+        <div className="bg-surface-base flex aspect-square w-full items-center justify-center rounded-md p-4 sm:rounded-xl">
           <Logo />
         </div>
       )}
@@ -63,11 +63,11 @@ export function ApplyButton({ recruitmentId, title, capacity, applyLink }: { rec
 export function StatusBadge({ status }: { status: RecruitmentList['status'] }) {
   switch (status) {
     case 'RECRUITING':
-      return <div className="bg-brand-primary-cta text-background w-fit rounded-[28px] px-2 py-1.5 text-sm/3.5 whitespace-nowrap sm:px-3 sm:py-2 sm:text-[1rem]/4">모집중</div>;
+      return <div className="bg-brand-primary-cta text-surface-base w-fit rounded-[28px] px-2 py-1.5 text-sm/3.5 whitespace-nowrap sm:px-3 sm:py-2 sm:text-[1rem]/4">모집중</div>;
     case 'CLOSED':
-      return <div className="bg-custom-gray-500 w-fit rounded-[28px] px-2 py-1.5 text-sm/3.5 whitespace-nowrap text-black sm:px-3 sm:py-2 sm:text-[1rem]/4">모집완료</div>;
+      return <div className="bg-surface-muted w-fit rounded-[28px] px-2 py-1.5 text-sm/3.5 whitespace-nowrap text-black sm:px-3 sm:py-2 sm:text-[1rem]/4">모집완료</div>;
     case 'WAITING':
-      return <div className="bg-custom-gray-500 w-fit rounded-[28px] px-2 py-1.5 text-sm/3.5 whitespace-nowrap text-black sm:px-3 sm:py-2 sm:text-[1rem]/4">모집 대기중</div>;
+      return <div className="bg-surface-muted w-fit rounded-[28px] px-2 py-1.5 text-sm/3.5 whitespace-nowrap text-black sm:px-3 sm:py-2 sm:text-[1rem]/4">모집 대기중</div>;
     default:
       return null;
   }

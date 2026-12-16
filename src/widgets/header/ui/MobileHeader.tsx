@@ -39,7 +39,7 @@ export function MobileHeader({ mode }: { mode?: string }) {
       <AnimatePresence>
         {isOpen && (
           <>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeMenu} className="bg-background/60 fixed inset-0 z-100 sm:hidden" />
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeMenu} className="bg-surface-base/60 fixed inset-0 z-100 sm:hidden" />
 
             <motion.nav
               initial="closed"
@@ -75,7 +75,7 @@ export function MobileHeader({ mode }: { mode?: string }) {
                       closeMenu();
                       handleScroll(e, item.href);
                     }}
-                    className="bg-surface-elevated active:text-brand-primary-cta active:border-brand-primary-cta border-custom-gray-500 block rounded-full border px-4 py-2 font-bold text-white transition-colors active:scale-95"
+                    className="bg-surface-elevated active:text-brand-primary-cta active:border-brand-primary-cta border-line-muted block rounded-full border px-4 py-2 font-bold text-white transition-colors active:scale-95"
                   >
                     {item.name}
                   </Link>

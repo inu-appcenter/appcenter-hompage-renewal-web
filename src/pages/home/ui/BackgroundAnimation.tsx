@@ -57,7 +57,7 @@ export const BackgroundAnimation = () => {
       </video>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: isEnding ? 1 : 0 }} className="pointer-events-none absolute inset-0 bg-black" />
 
-      <div className="to-background absolute inset-0 bg-linear-to-b from-transparent via-transparent" />
+      <div className="to-surface-base absolute inset-0 bg-linear-to-b from-transparent via-transparent" />
     </div>
   );
 };

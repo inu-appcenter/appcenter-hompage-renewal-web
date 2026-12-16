@@ -12,7 +12,7 @@ export const MainSection = ({ data }: { data: Project }) => {
         <div className="flex flex-1 flex-col justify-between sm:w-140">
           {data.isActive ? (
             <div className="my-2 flex flex-row items-center gap-1 sm:mb-4 sm:gap-2">
-              <div className="bg-brand-secondary-light text-background rounded-full px-2 py-1 text-[0.625rem]/2.5 whitespace-nowrap sm:rounded-4xl sm:px-2.5 sm:py-1.5 sm:text-[1rem]/4">
+              <div className="bg-brand-secondary-light text-surface-base rounded-full px-2 py-1 text-[0.625rem]/2.5 whitespace-nowrap sm:rounded-4xl sm:px-2.5 sm:py-1.5 sm:text-[1rem]/4">
                 서비스 이용 가능
               </div>
               {data.websiteLink && (
@@ -32,11 +32,11 @@ export const MainSection = ({ data }: { data: Project }) => {
               )}
             </div>
           ) : (
-            <div className="bg-custom-gray-500 mb-4 w-fit rounded-full px-2 py-1 text-[0.625rem]/2.5 sm:rounded-4xl sm:px-2.5 sm:py-1.5 sm:text-[1rem]/4">서비스 종료</div>
+            <div className="bg-surface-muted mb-4 w-fit rounded-full px-2 py-1 text-[0.625rem]/2.5 sm:rounded-4xl sm:px-2.5 sm:py-1.5 sm:text-[1rem]/4">서비스 종료</div>
           )}
-          <h1 className="text-custom-gray-100 text-xl font-bold sm:mb-29 sm:text-[4.5rem]/18">{data.title}</h1>
+          <h1 className="text-fg-secondary text-xl font-bold sm:mb-29 sm:text-[4.5rem]/18">{data.title}</h1>
           <div className="mt-2 flex flex-col items-start gap-9">
-            <p className="text-custom-gray-100 text-base/6 sm:text-xl/7">{data.subTitle}</p>
+            <p className="text-fg-secondary text-base/6 sm:text-xl/7">{data.subTitle}</p>
             {data.isActive && (
               <div className="flex gap-1 sm:gap-3">
                 {data.androidStoreLink && <GooglePlay className="h-6 sm:h-12" href={data.androidStoreLink} />}

@@ -18,7 +18,7 @@ export const ImageSection = ({ data }: { data: ActivityContent }) => {
             damping: 20,
             duration: 0.5
           }}
-          className="border-brand-primary-cta bg-background-surface absolute top-11 z-10 box-border h-4 w-4 shrink-0 rounded-full border-4 sm:top-20 sm:h-8 sm:w-8 sm:border-8"
+          className="border-brand-primary-cta bg-surface-default absolute top-11 z-10 box-border h-4 w-4 shrink-0 rounded-full border-4 sm:top-20 sm:h-8 sm:w-8 sm:border-8"
         >
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
@@ -59,7 +59,7 @@ export const ImageSection = ({ data }: { data: ActivityContent }) => {
           ))}
         </div>
 
-        <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.3 }} className="text-custom-gray-100 text-[1rem]/6 sm:px-32 sm:text-xl/7">
+        <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.3 }} className="text-fg-secondary text-[1rem]/6 sm:px-32 sm:text-xl/7">
           {data.text}
         </motion.p>
       </div>

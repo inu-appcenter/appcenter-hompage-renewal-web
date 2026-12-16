@@ -51,7 +51,7 @@ export async function JoinUsDetailPage({ params }: { params: Promise<{ id: numbe
                 className="h-auto w-full object-contain"
               />
             ) : (
-              <div className="bg-background flex aspect-video w-full items-center justify-center rounded-2xl p-4">
+              <div className="bg-surface-base flex aspect-video w-full items-center justify-center rounded-2xl p-4">
                 <Logo />
               </div>
             )}
@@ -89,9 +89,9 @@ export async function JoinUsDetailPage({ params }: { params: Promise<{ id: numbe
                 case 'RECRUITING':
                   return <ApplyButton recruitmentId={recruitmentData.id} title={recruitmentData.title} capacity={recruitmentData.capacity} applyLink={recruitmentData.applyLink} />;
                 case 'CLOSED':
-                  return <div className="text-custom-gray-600 border-custom-gray-600 w-fit rounded-[60px] border px-6 py-4 text-base/4 sm:text-2xl/6">모집이 종료되었습니다</div>;
+                  return <div className="text-fg-faint border-line-subtle w-fit rounded-[60px] border px-6 py-4 text-base/4 sm:text-2xl/6">모집이 종료되었습니다</div>;
                 case 'WAITING':
-                  return <div className="text-custom-gray-600 border-custom-gray-600 w-fit rounded-[60px] border px-6 py-4 text-base/4 sm:text-2xl/6">모집 대기중입니다</div>;
+                  return <div className="text-fg-faint border-line-subtle w-fit rounded-[60px] border px-6 py-4 text-base/4 sm:text-2xl/6">모집 대기중입니다</div>;
                 default:
                   return null;
               }

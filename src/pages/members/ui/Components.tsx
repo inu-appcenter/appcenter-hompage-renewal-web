@@ -34,12 +34,12 @@ export const MemberCard = ({ member, activeYear }: ItemProps) => {
           className={`border-brand-primary-cta flex h-full flex-row gap-2 ${isLeader ? 'border-l bg-[#191E1C] hover:bg-[#232B28]' : 'border-none bg-[#0A0A0A] hover:bg-[#151515]'} p-3 transition-colors hover:shadow-[inset_0_-1px_0_0_var(--color-brand-primary-cta)] sm:flex-col sm:gap-7 sm:border-l-4 sm:p-10 hover:sm:shadow-[inset_0_-4px_0_0_var(--color-brand-primary-cta)] part-${groupData.part.toLowerCase() || 'default'}`}
         >
           <div className="flex flex-row justify-between">
-            <div className="bg-custom-gray-500 relative h-12 w-12 overflow-hidden sm:h-28 sm:w-28">
+            <div className="bg-surface-muted relative h-12 w-12 overflow-hidden sm:h-28 sm:w-28">
               {member.profileImage ? (
                 <img src={member.profileImage} alt={member.name} className="h-full w-full object-cover" />
               ) : (
-                <div className="bg-background border-border flex h-full w-full items-center justify-center border-2">
-                  <span className="text-custom-gray-400 font-medium sm:text-[2rem]/8">{member.name.substring(1, 3)}</span>
+                <div className="bg-surface-base border-line-default flex h-full w-full items-center justify-center border-2">
+                  <span className="text-fg-muted font-medium sm:text-[2rem]/8">{member.name.substring(1, 3)}</span>
                 </div>
               )}
             </div>
@@ -52,7 +52,7 @@ export const MemberCard = ({ member, activeYear }: ItemProps) => {
 
           <div className="flex flex-col gap-1 sm:gap-2.5">
             <span className="text-[0.875rem]/2.5 font-semibold text-white sm:text-[2rem]/8">{member.name}</span>
-            <div className="text-custom-gray-600 flex items-center text-[0.625rem]/2.5 sm:text-[1.25rem]/5">
+            <div className="text-fg-faint flex items-center text-[0.625rem]/2.5 sm:text-[1.25rem]/5">
               {member.department && (
                 <>
                   <span className="line-clamp-1">{member.department}</span>
@@ -69,7 +69,7 @@ export const MemberCard = ({ member, activeYear }: ItemProps) => {
             </div>
             <div className="mt-3 flex flex-row-reverse gap-1 sm:flex-row sm:gap-3">
               {member.projects.map((project, index) => (
-                <img key={index} src={project.mainImage} alt={project.title} className="bg-custom-gray-500 h-2.5 w-2.5 rounded-[1px] object-cover sm:h-7 sm:w-7 sm:rounded-sm" />
+                <img key={index} src={project.mainImage} alt={project.title} className="bg-surface-muted h-2.5 w-2.5 rounded-[1px] object-cover sm:h-7 sm:w-7 sm:rounded-sm" />
               ))}
             </div>
           </div>
@@ -89,7 +89,7 @@ export const FlipedContent = ({ member, groupData }: { member: MemberWithGenerat
       <div className="flex w-full flex-row justify-between sm:flex-col sm:gap-3">
         <div className="flex flex-col gap-1 sm:gap-3">
           <span className="text-[0.625rem]/2.5 font-semibold text-white sm:text-[2rem]/8">{member.name}</span>
-          <div className="text-custom-gray-600 flex items-center text-[0.625rem]/2.5 sm:text-[1.25rem]/5">
+          <div className="text-fg-faint flex items-center text-[0.625rem]/2.5 sm:text-[1.25rem]/5">
             <span className="line-clamp-1">{member.department}</span>
             <Dot className="h-2 w-2 sm:h-6 sm:w-6" />
             <span className="text-brand-primary-cta whitespace-nowrap">{groupData.year}기</span>
@@ -124,7 +124,7 @@ export const FlipedContent = ({ member, groupData }: { member: MemberWithGenerat
           )}
         </div>
       </div>
-      <span className="sm:text-custom-gray-500 text-[0.625rem]/2.5 whitespace-pre-line text-white sm:text-[1.5rem]/8">{member.description || `안녕하세요 \n ${member.name}입니다`}</span>
+      <span className="sm:text-fg-subtle text-[0.625rem]/2.5 whitespace-pre-line text-white sm:text-[1.5rem]/8">{member.description || `안녕하세요 \n ${member.name}입니다`}</span>
     </div>
   );
 };
@@ -136,7 +136,7 @@ export const IntroduceBlock = ({ part }: { part: string }) => {
   return (
     <div className="flex flex-col gap-2.5 pb-20 sm:gap-12 sm:px-36">
       <div className="bg-surface-elevated relative flex w-full items-end overflow-hidden rounded-md px-3 py-2.5 sm:rounded-2xl sm:px-12 sm:py-10">
-        <div className="from-background-surface/60 to-background-surface/0 pointer-events-none absolute inset-0 z-50 bg-linear-to-t to-47%" />
+        <div className="from-surface-default/60 to-surface-default/0 pointer-events-none absolute inset-0 z-50 bg-linear-to-t to-47%" />
         <div className="z-10 sm:pt-10">
           <motion.div
             style={{ display: 'inline-block', fontSize: '2rem', originX: 0.7, originY: 0.9 }}
@@ -146,7 +146,7 @@ export const IntroduceBlock = ({ part }: { part: string }) => {
           >
             <Hello className="mb-5 h-2 w-2 sm:h-8 sm:w-8" />
           </motion.div>
-          <p className="text-custom-gray-100 text-[14px]/4 font-bold sm:text-[56px]/17">
+          <p className="text-fg-secondary text-[14px]/4 font-bold sm:text-[56px]/17">
             안녕하세요! <br />
             <span className="text-brand-primary-cta">{partData.partName} 파트</span>입니다.
           </p>
@@ -156,7 +156,7 @@ export const IntroduceBlock = ({ part }: { part: string }) => {
 
       <div className="flex w-full items-start gap-2.5 sm:gap-12">
         <div className="bg-surface-elevated flex h-19 flex-1 flex-col justify-end rounded-md px-3 py-2.5 sm:h-79 sm:rounded-2xl sm:px-12 sm:py-10">
-          <p className="text-custom-gray-100 text-[12px]/4 font-medium whitespace-pre-line sm:text-[44px]/15">{partData.description}</p>
+          <p className="text-fg-secondary text-[12px]/4 font-medium whitespace-pre-line sm:text-[44px]/15">{partData.description}</p>
         </div>
 
         <div className="bg-surface-elevated flex h-19 flex-col rounded-md p-2 sm:h-79 sm:rounded-2xl sm:px-8 sm:py-9.5">
@@ -167,7 +167,7 @@ export const IntroduceBlock = ({ part }: { part: string }) => {
                 <div className="text-brand-secondary-light border-brand-secondary-light/40 sm:border-brand-secondary-light flex h-2 w-2 items-center justify-center rounded-full border text-[6px] sm:h-6 sm:w-6 sm:text-sm">
                   {index + 1}
                 </div>
-                <p className="text-custom-gray-100 text-[10px]/3 font-semibold sm:text-[42px]/14.5">{tech}</p>
+                <p className="text-fg-secondary text-[10px]/3 font-semibold sm:text-[42px]/14.5">{tech}</p>
               </div>
             ))}
           </div>

@@ -26,7 +26,7 @@ export function EmptyRecruit() {
     <section className="flex flex-col items-center justify-center gap-4 py-20 sm:py-40">
       <Logo className="h-16 w-16 sm:h-32 sm:w-32" />
 
-      <div className="text-custom-gray-200 text-center text-base/5 whitespace-pre-line sm:text-2xl/10">
+      <div className="text-fg-tertiary text-center text-base/5 whitespace-pre-line sm:text-2xl/10">
         {`지금은 모집 중인 프로젝트가 없어요...
         프로젝트의 모집이 시작되었을 때 다시 알려드릴게요!`}
       </div>
@@ -39,7 +39,7 @@ export function EmptyRecruit() {
 
               <div className="flex flex-col items-center gap-1 text-center">
                 <h3 className="text-brand-primary-cta text-xl font-bold">알림 신청이 완료되었어요</h3>
-                <p className="text-custom-gray-400 text-sm font-medium">모집이 시작되면 가장 먼저 알려드릴게요</p>
+                <p className="text-fg-muted text-sm font-medium">모집이 시작되면 가장 먼저 알려드릴게요</p>
               </div>
             </motion.div>
           ) : (
@@ -56,7 +56,7 @@ export function EmptyRecruit() {
                   }}
                   placeholder="이메일을 작성해주세요"
                   disabled={postEmailMutation.isPending}
-                  className={`focus:ring-brand-primary-cta placeholder-custom-gray-500 w-70 rounded-full border bg-black/20 p-4 text-white transition-colors focus:ring-1 focus:outline-none disabled:opacity-50 sm:w-150 sm:pl-6 ${
+                  className={`focus:ring-brand-primary-cta placeholder-fg-subtle w-70 rounded-full border bg-black/20 p-4 text-white transition-colors focus:ring-1 focus:outline-none disabled:opacity-50 sm:w-150 sm:pl-6 ${
                     postEmailMutation.isError ? 'border-red-500' : 'border-gray-600'
                   }`}
                 />

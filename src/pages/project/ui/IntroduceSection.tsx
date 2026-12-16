@@ -17,7 +17,7 @@ export const IntroduceSection = ({ data }: { data: Project }) => {
         ))}
       </div>
 
-      <div className="bg-custom-black flex h-80 w-full items-center justify-center overflow-hidden rounded-sm px-4 py-2 whitespace-pre-line sm:h-110 sm:rounded-2xl sm:px-20 sm:py-11.5">
+      <div className="bg-surface-card flex h-80 w-full items-center justify-center overflow-hidden rounded-sm px-4 py-2 whitespace-pre-line sm:h-110 sm:rounded-2xl sm:px-20 sm:py-11.5">
         <AnimatePresence mode="wait">
           <motion.div key={selected} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="h-full w-full">
             {selected === 0 && <Stacks data={data} />}
@@ -34,7 +34,7 @@ const SelectButton = ({ text, onClick, isSelected }: { text: string; onClick: ()
     <button
       onClick={onClick}
       className={`group bg-surface-elevated relative flex cursor-pointer items-center gap-1 rounded-[40px] px-2 py-1 text-2xl transition-colors duration-300 sm:gap-2 sm:px-5 sm:py-2 ${
-        isSelected ? 'text-brand-primary-cta' : 'text-custom-gray-100 border-custom-gray-100 border'
+        isSelected ? 'text-brand-primary-cta' : 'text-fg-secondary border-line-contrast border'
       }`}
     >
       {isSelected && (
@@ -47,7 +47,7 @@ const SelectButton = ({ text, onClick, isSelected }: { text: string; onClick: ()
       )}
 
       <motion.div animate={{ rotate: isSelected ? 45 : 0 }} transition={{ duration: 0.3 }}>
-        <Plus className={`h-3 w-3 sm:h-7 sm:w-7 ${isSelected ? 'text-brand-primary-cta' : 'text-custom-gray-100'}`} strokeWidth={1} />
+        <Plus className={`h-3 w-3 sm:h-7 sm:w-7 ${isSelected ? 'text-brand-primary-cta' : 'text-fg-secondary'}`} strokeWidth={1} />
       </motion.div>
 
       <span className="relative z-10 text-[12px] whitespace-nowrap sm:text-2xl">{text}</span>
@@ -66,7 +66,7 @@ const Stacks = ({ data }: { data: Project }) => {
           <a href={data.githubLink} target="_blank" rel="noopener noreferrer" className="group flex w-fit items-center gap-5">
             <GitHub className="h-4 w-4 text-white sm:h-8 sm:w-8" />
             <div className="flex flex-col">
-              <span className="text-custom-gray-400 group-hover:text-brand-primary-cta text-xs transition-colors sm:text-2xl">프로젝트 깃허브 바로가기</span>
+              <span className="text-fg-muted group-hover:text-brand-primary-cta text-xs transition-colors sm:text-2xl">프로젝트 깃허브 바로가기</span>
               <div className="bg-brand-primary-cta h-0.5 w-0 transition-all duration-300 group-hover:w-full" />
             </div>
           </a>
@@ -75,9 +75,9 @@ const Stacks = ({ data }: { data: Project }) => {
       <div className="flex flex-wrap gap-2 sm:gap-8">
         {data.stacks &&
           data.stacks.map((stack) => (
-            <div key={stack.name} className="bg-custom-gray-900 flex shrink-0 items-center gap-2 rounded-full px-1.5 py-1 sm:px-3 sm:py-2">
+            <div key={stack.name} className="bg-surface-neutral flex shrink-0 items-center gap-2 rounded-full px-1.5 py-1 sm:px-3 sm:py-2">
               <img src={stack.icon} alt={`${stack.name} icon`} className="h-2 w-2 object-contain sm:h-4 sm:w-4" />
-              <span className="text-custom-gray-400 text-[8px] font-medium sm:text-lg">{stack.name}</span>
+              <span className="text-fg-muted text-[8px] font-medium sm:text-lg">{stack.name}</span>
             </div>
           ))}
       </div>
@@ -115,7 +115,7 @@ const Groups = ({ data }: { data: Groups[] }) => {
                 {member.profileImage ? (
                   <img src={member.profileImage} alt={`${member.member} profile`} className="h-5 w-5 rounded-full object-cover sm:h-15 sm:w-15" />
                 ) : (
-                  <div className="bg-custom-gray-500 flex h-5 w-5 items-center justify-center rounded-full text-[0.625rem]/2.5 font-bold sm:h-15 sm:w-15 sm:text-2xl">{member.member.charAt(0)}</div>
+                  <div className="bg-surface-muted flex h-5 w-5 items-center justify-center rounded-full text-[0.625rem]/2.5 font-bold sm:h-15 sm:w-15 sm:text-2xl">{member.member.charAt(0)}</div>
                 )}
                 <span className="text-[0.625rem]/2.5 text-white sm:text-xl">{member.member}</span>
               </div>
@@ -132,7 +132,7 @@ const EmptyState = ({ title, description }: { title: string; description?: strin
     <div className="flex h-full w-full flex-col items-center justify-center text-center">
       <div className="z-10 flex flex-col gap-2 sm:gap-3">
         <h3 className="text-xl font-bold tracking-tight break-keep text-white sm:text-4xl">{title}</h3>
-        {description && <p className="text-custom-gray-400 text-sm leading-relaxed font-medium break-keep sm:text-xl">{description}</p>}
+        {description && <p className="text-fg-muted text-sm leading-relaxed font-medium break-keep sm:text-xl">{description}</p>}
       </div>
     </div>
   );
