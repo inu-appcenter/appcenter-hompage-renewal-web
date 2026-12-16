@@ -95,7 +95,7 @@ const FAQItem = ({ data, isOpen, onToggle }: FAQItemProps) => {
         className="text-fg-tertiary group-hover:text-brand-primary-light bg-surface-elevated flex w-full cursor-pointer flex-row items-center justify-between gap-2 rounded-lg px-5 py-4 text-left sm:rounded-2xl"
       >
         <span className="text-body-3 transition-colors">
-          <span className="text-title-1 font-bold">Q.</span> {data.question}
+          <span className="text-title-1">Q.</span> {data.question}
         </span>
         <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.3 }}>
           <ChevronDown className="h-6 w-6" aria-hidden="true" />

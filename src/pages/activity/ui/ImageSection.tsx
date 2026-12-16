@@ -37,12 +37,7 @@ export const ImageSection = ({ data }: { data: ActivityContent }) => {
       </div>
 
       <div className="mx-auto flex h-full w-full flex-1 flex-col justify-center py-10 sm:py-20">
-        <motion.h2
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-brand-primary-cta mb-4 font-bold sm:mb-16 sm:text-3xl"
-        >
+        <motion.h2 initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="text-brand-primary-cta mb-4 sm:mb-16 sm:text-3xl">
           {data.subTitle}
         </motion.h2>
         <div className={`mb-4 grid h-full shrink gap-4 sm:mb-8 sm:px-32 ${data.imageUrls?.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>

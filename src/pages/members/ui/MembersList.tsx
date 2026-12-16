@@ -93,7 +93,7 @@ function MemberSection({ title, members, activeYear }: { title: string; members:
     <div className="flex flex-col">
       <div className="flex items-center py-5 sm:py-10">
         <span className="text-title-1 text-fg-faint shrink-0 px-1.5 py-0.75 sm:px-8 sm:py-5">{title}</span>
-        <motion.span layout className="text-title-1 text-brand-primary-cta border-brand-primary-cta border p-0.75 font-medium sm:p-3">
+        <motion.span layout className="text-title-1 text-brand-primary-cta border-brand-primary-cta border p-0.75 sm:p-3">
           {members.length}
         </motion.span>
         <hr className="text-line-default ml-4 w-full" />

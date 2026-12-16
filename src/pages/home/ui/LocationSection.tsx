@@ -21,7 +21,7 @@ export const LocationSection = () => {
             <Map center={POSITION} style={{ width: '100%', height: '100%' }} level={3}>
               <CustomOverlayMap position={POSITION}>
                 <div className="flex flex-col items-center">
-                  <span className="bg-surface-base text-brand-primary-cta mb-2 rounded-lg px-4 py-2 text-sm font-bold whitespace-nowrap shadow-lg">인천대학교 앱센터</span>
+                  <span className="bg-surface-base text-brand-primary-cta mb-2 rounded-lg px-4 py-2 text-sm whitespace-nowrap shadow-lg">인천대학교 앱센터</span>
                   <div className="relative flex h-10 w-10 items-center justify-center">
                     <div className="bg-brand-primary-cta absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
                     <div className="bg-surface-base relative flex h-10 w-10 items-center justify-center rounded-full shadow-md">
@@ -36,14 +36,12 @@ export const LocationSection = () => {
 
         <div className="flex flex-col justify-center gap-16">
           <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-8">
-            <span className="text-title-1 border-brand-secondary-light text-brand-secondary-light bg-surface-elevated rounded-[2.5rem] border px-4 py-2 font-bold whitespace-nowrap sm:px-8 sm:py-2.5">
-              주소
-            </span>
+            <span className="text-title-1 border-brand-secondary-light text-brand-secondary-light bg-surface-elevated rounded-[2.5rem] border px-4 py-2 whitespace-nowrap sm:px-8 sm:py-2.5">주소</span>
             <p className="text-body-3 text-white">인천광역시 아카데미로119 4호관 정보전산원(BM컨텐츠관) 107호</p>
           </div>
 
           <div className="flex flex-col items-start gap-2 sm:flex-row sm:gap-8">
-            <span className="text-title-1 border-brand-secondary-light text-brand-secondary-light bg-surface-elevated rounded-[2.5rem] border px-4 py-2 font-bold whitespace-nowrap sm:px-12 sm:py-2.5">
+            <span className="text-title-1 border-brand-secondary-light text-brand-secondary-light bg-surface-elevated rounded-[2.5rem] border px-4 py-2 whitespace-nowrap sm:px-12 sm:py-2.5">
               오시는 길
             </span>
             <ul className="text-body-3 mt-1 flex flex-col gap-2 text-white sm:mt-4">

@@ -18,9 +18,9 @@ export const ShuffleItem = ({ title, subNumber, smallSubtitle, index }: { title:
       className="bg-surface-elevated group border-line-strong hover:border-brand-primary-cta flex flex-1 cursor-default flex-col items-center gap-1 rounded-sm border py-3 drop-shadow-[0_0_4px_#EDEDED66] transition-colors duration-500 hover:drop-shadow-[0_0_4px_#57ff8566] sm:gap-6 sm:rounded-2xl sm:py-11.75 sm:drop-shadow-[0_0_16px_#EDEDED66] sm:hover:drop-shadow-[0_0_16px_#57ff8566]"
     >
       <span className="text-title-1 text-fg-secondary group-hover:text-brand-primary-cta line-clamp-1 duration-500">{title}</span>
-      <span className="text-display-1 text-fg-secondary group-hover:text-brand-primary-cta line-clamp-1 flex items-end leading-none font-medium duration-500 sm:items-center">
+      <span className="text-display-1 text-fg-secondary group-hover:text-brand-primary-cta line-clamp-1 flex items-end leading-none duration-500 sm:items-center">
         <RandomShuffleNumber value={subNumber} />
-        {smallSubtitle && <small className="text-headline-1 mb-0.5 ml-0.5 font-medium sm:ml-1">{smallSubtitle}</small>}
+        {smallSubtitle && <small className="text-headline-1 mb-0.5 ml-0.5 sm:ml-1">{smallSubtitle}</small>}
       </span>
     </motion.li>
   );
@@ -36,13 +36,7 @@ export const SectionDetailTitle = ({ title, subtitle, className = '' }: { title:
       className={`flex flex-col items-baseline gap-2 sm:gap-7 ${className}`}
     >
       <h2 className="text-display-1 text-brand-primary-cta">{title}</h2>
-      <motion.p
-        initial={{ opacity: 0, x: -20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: false }}
-        transition={{ delay: 0.6, duration: 0.6 }}
-        className="text-headline-1 text-fg-muted font-medium"
-      >
+      <motion.p initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false }} transition={{ delay: 0.6, duration: 0.6 }} className="text-headline-1 text-fg-muted">
         {subtitle}
       </motion.p>
     </motion.div>

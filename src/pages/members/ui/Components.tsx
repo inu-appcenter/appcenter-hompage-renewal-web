@@ -39,7 +39,7 @@ export const MemberCard = ({ member, activeYear }: ItemProps) => {
                 <img src={member.profileImage} alt={member.name} className="h-full w-full object-cover" />
               ) : (
                 <div className="bg-surface-base border-line-default flex h-full w-full items-center justify-center border-2">
-                  <span className="text-headline-2 text-fg-muted font-medium">{member.name.substring(1, 3)}</span>
+                  <span className="text-headline-2 text-fg-muted">{member.name.substring(1, 3)}</span>
                 </div>
               )}
             </div>
@@ -51,7 +51,7 @@ export const MemberCard = ({ member, activeYear }: ItemProps) => {
           </div>
 
           <div className="flex flex-col gap-1 sm:gap-2.5">
-            <span className="text-headline-2 font-semibold text-white">{member.name}</span>
+            <span className="text-headline-2 text-white">{member.name}</span>
             <div className="text-body-3 text-fg-faint flex items-center">
               {member.department && (
                 <>
@@ -64,8 +64,8 @@ export const MemberCard = ({ member, activeYear }: ItemProps) => {
           </div>
           <div className="ml-auto sm:ml-0">
             <div className="flex items-end gap-0.5 sm:hidden">
-              <span className="text-caption-2 border-brand-primary-cta text-brand-primary-cta border bg-[#08341F] p-1 font-medium whitespace-nowrap">{groupData.role}</span>
-              <span className="text-caption-2 border border-(--part-color) p-1 font-medium whitespace-nowrap text-(--part-color)">{groupData.part}</span>
+              <span className="text-caption-2 border-brand-primary-cta text-brand-primary-cta border bg-[#08341F] p-1 whitespace-nowrap">{groupData.role}</span>
+              <span className="text-caption-2 border border-(--part-color) p-1 whitespace-nowrap text-(--part-color)">{groupData.part}</span>
             </div>
             <div className="mt-3 flex flex-row-reverse gap-1 sm:flex-row sm:gap-3">
               {member.projects.map((project, index) => (
@@ -88,7 +88,7 @@ export const FlipedContent = ({ member, groupData }: { member: MemberWithGenerat
     >
       <div className="flex w-full flex-row justify-between sm:flex-col sm:gap-3">
         <div className="flex flex-col gap-1 sm:gap-3">
-          <span className="text-headline-2 font-semibold text-white">{member.name}</span>
+          <span className="text-headline-2 text-white">{member.name}</span>
           <div className="text-body-3 text-fg-faint flex items-center">
             <span className="line-clamp-1">{member.department}</span>
             <Dot className="h-2 w-2 sm:h-6 sm:w-6" />
@@ -156,7 +156,7 @@ export const IntroduceBlock = ({ part }: { part: string }) => {
 
       <div className="flex w-full items-start gap-2.5 sm:gap-12">
         <div className="bg-surface-elevated flex h-19 flex-1 flex-col justify-end rounded-md px-3 py-2.5 sm:h-79 sm:rounded-2xl sm:px-12 sm:py-10">
-          <p className="text-headline-1 text-fg-secondary font-medium whitespace-pre-line">{partData.description}</p>
+          <p className="text-headline-1 text-fg-secondary whitespace-pre-line">{partData.description}</p>
         </div>
 
         <div className="bg-surface-elevated flex h-19 flex-col rounded-md p-2 sm:h-79 sm:rounded-2xl sm:px-8 sm:py-9.5">
@@ -167,7 +167,7 @@ export const IntroduceBlock = ({ part }: { part: string }) => {
                 <div className="text-caption-3 text-brand-secondary-light border-brand-secondary-light/40 sm:border-brand-secondary-light flex h-2 w-2 items-center justify-center rounded-full border sm:h-6 sm:w-6">
                   {index + 1}
                 </div>
-                <p className="text-headline-1 text-fg-secondary font-semibold">{tech}</p>
+                <p className="text-headline-1 text-fg-secondary">{tech}</p>
               </div>
             ))}
           </div>

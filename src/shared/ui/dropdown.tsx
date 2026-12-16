@@ -60,7 +60,7 @@ export const Dropdown = <T extends string | number>({ label, options, value, onC
       <button
         ref={triggerRef}
         onClick={() => setIsOpen(!isOpen)}
-        className="text-title-2 border-line-subtle text-fg-secondary hover:border-brand-primary-cta flex w-14 items-center justify-between border-2 px-1 py-1 font-medium transition-colors sm:w-42.5 sm:px-8 sm:py-4"
+        className="text-title-2 border-line-subtle text-fg-secondary hover:border-brand-primary-cta flex w-14 items-center justify-between border-2 px-1 py-1 transition-colors sm:w-42.5 sm:px-8 sm:py-4"
       >
         {renderValue(value)}
         <ChevronDown className={`h-2.5 w-2.5 transition-transform duration-300 sm:h-6 sm:w-6 ${isOpen ? 'rotate-180' : ''}`} />
