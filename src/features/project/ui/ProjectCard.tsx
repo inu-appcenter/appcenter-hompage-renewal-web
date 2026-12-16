@@ -8,16 +8,16 @@ export function ProjectCard({ data, className, isActive }: { data: Project; clas
   return (
     <Link
       href={`/project/${data.id}`}
-      className={`group bg-background relative flex h-full flex-col gap-1 overflow-hidden rounded-lg border p-2 transition-all duration-500 sm:gap-4 sm:rounded-xl sm:border-2 sm:px-6 sm:py-5 ${
+      className={`group bg-surface-base relative flex h-full flex-col gap-1 overflow-hidden rounded-lg border p-2 transition-all duration-500 sm:gap-4 sm:rounded-xl sm:border-2 sm:px-6 sm:py-5 ${
         isActive
-          ? 'border-brand-primary-cta bg-custom-black -translate-y-2 shadow-[0px_0px_20px_0px_#57FF8544]'
-          : 'border-custom-gray-600 hover:border-brand-primary-cta hover:bg-custom-black hover:-translate-y-2 hover:shadow-[0px_0px_20px_0px_#57FF8544]'
+          ? 'border-brand-primary-cta bg-surface-card -translate-y-2 shadow-[0px_0px_20px_0px_#57FF8544]'
+          : 'border-line-subtle hover:border-brand-primary-cta hover:bg-surface-card hover:-translate-y-2 hover:shadow-[0px_0px_20px_0px_#57FF8544]'
       } ${className}`}
     >
       {data.images ? (
         <img src={imageArray[0]} alt="Recruitment Thumbnail" className="h-auto w-full rounded-md object-cover sm:rounded-xl" />
       ) : (
-        <div className="bg-background flex h-90 w-full items-center justify-center rounded-xl p-4">
+        <div className="bg-surface-base flex h-90 w-full items-center justify-center rounded-xl p-4">
           <Logo />
         </div>
       )}
@@ -31,15 +31,15 @@ export function ProjectCard({ data, className, isActive }: { data: Project; clas
           {data.isActive ? (
             <div
               className={`border-brand-primary-cta text-brand-primary-cta w-fit rounded-[1.75rem] border px-2 py-1 text-[0.5rem]/2 font-semibold whitespace-nowrap transition-all duration-300 sm:border-[1.6px] sm:py-1.5 sm:text-[1rem]/4 ${
-                isActive ? 'bg-brand-primary-cta text-custom-black' : 'group-hover:bg-brand-primary-cta group-hover:text-custom-black'
+                isActive ? 'bg-brand-primary-cta text-fg-on-brand' : 'group-hover:bg-brand-primary-cta group-hover:text-fg-on-brand'
               }`}
             >
               서비스 이용 가능
             </div>
           ) : (
             <div
-              className={`border-custom-gray-500 w-fit rounded-[1.75rem] border-[1.6px] px-2 py-1 text-[0.5rem]/2 font-semibold whitespace-nowrap transition-all duration-300 sm:py-1.5 sm:text-[1rem]/4 ${
-                isActive ? 'bg-custom-gray-500 text-custom-black' : 'text-custom-gray-500 group-hover:bg-custom-gray-500 group-hover:text-custom-black'
+              className={`border-line-muted w-fit rounded-[1.75rem] border-[1.6px] px-2 py-1 text-[0.5rem]/2 font-semibold whitespace-nowrap transition-all duration-300 sm:py-1.5 sm:text-[1rem]/4 ${
+                isActive ? 'bg-surface-muted text-fg-on-brand' : 'text-fg-subtle group-hover:bg-surface-muted group-hover:text-fg-on-brand'
               }`}
             >
               서비스 종료

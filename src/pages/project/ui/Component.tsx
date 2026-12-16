@@ -9,12 +9,12 @@ export function ProjectCard({ data }: { data: Project }) {
   return (
     <Link
       href={`/project/${data.id}`}
-      className="group border-custom-gray-600 hover:border-brand-primary-cta bg-background relative flex h-full flex-col gap-1 overflow-hidden rounded-lg border p-2 transition-all duration-500 hover:shadow-[0px_0px_20px_0px_#57FF8544] sm:gap-4 sm:rounded-2xl sm:border-2 sm:p-8"
+      className="group border-line-subtle hover:border-brand-primary-cta bg-surface-base relative flex h-full flex-col gap-1 overflow-hidden rounded-lg border p-2 transition-all duration-500 hover:shadow-[0px_0px_20px_0px_#57FF8544] sm:gap-4 sm:rounded-2xl sm:border-2 sm:p-8"
     >
       {data.images ? (
         <Image src={imageArray[0]} alt={data.title} width={1200} quality={75} className="h-auto w-full rounded-md object-cover sm:rounded-[28px]" />
       ) : (
-        <div className="bg-background flex h-90 w-full items-center justify-center rounded-xl p-4">
+        <div className="bg-surface-base flex h-90 w-full items-center justify-center rounded-xl p-4">
           <Logo />
         </div>
       )}
@@ -29,7 +29,7 @@ export function ProjectCard({ data }: { data: Project }) {
           서비스 이용 가능
         </div>
       ) : (
-        <div className="border-custom-gray-500 text-custom-gray-500 w-fit rounded-[28px] border-[1.8px] px-1 py-0.5 text-[8px] whitespace-nowrap sm:px-4 sm:py-2 sm:text-[16px]">서비스 종료</div>
+        <div className="border-line-muted text-fg-subtle w-fit rounded-[28px] border-[1.8px] px-1 py-0.5 text-[8px] whitespace-nowrap sm:px-4 sm:py-2 sm:text-[16px]">서비스 종료</div>
       )}
     </Link>
   );

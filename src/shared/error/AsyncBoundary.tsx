@@ -25,9 +25,9 @@ const ErrorFallback = ({ reset }: { reset: () => void }) => {
   return (
     <div className="flex h-60 w-full flex-col items-center justify-center gap-4 rounded-xl text-center">
       <div className="flex flex-col items-center gap-2">
-        <AlertCircle className="text-custom-gray-600 mb-2" size={32} />
-        <h3 className="text-custom-gray-600 text-lg font-bold">정보를 불러오지 못했어요.</h3>
-        <p className="text-custom-gray-500 text-sm">잠시 후 다시 누르면 잘 될 거예요.</p>
+        <AlertCircle className="text-fg-faint mb-2" size={32} />
+        <h3 className="text-fg-faint text-lg font-bold">정보를 불러오지 못했어요.</h3>
+        <p className="text-fg-subtle text-sm">잠시 후 다시 누르면 잘 될 거예요.</p>
       </div>
 
       <button onClick={reset} className="bg-brand-primary-cta flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-black transition-transform hover:scale-105 active:scale-95">

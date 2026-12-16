@@ -110,7 +110,7 @@ const Item = ({ data }: { data: RecruitmentList }) => {
     <Link
       href={`/joinus/${data.id}`}
       onClick={() => Mixpanel.track(MIXPANEL_EVENTS.RECRUITMENT_CARD_CLICK, { recruitmentId: data.id, title: data.title, status: data.status, source: RECRUITMENT_CARD_SOURCE.LIST })}
-      className="bg-surface-elevated hover:border-brand-primary-cta border-background relative flex w-full cursor-pointer flex-row items-center gap-2 rounded-[9px] border p-3 transition-all duration-300 hover:shadow-[0px_0px_16px_0px_#57FF8566] sm:gap-6 sm:rounded-[18px] sm:px-6 sm:py-4"
+      className="bg-surface-elevated hover:border-brand-primary-cta border-surface-base relative flex w-full cursor-pointer flex-row items-center gap-2 rounded-[9px] border p-3 transition-all duration-300 hover:shadow-[0px_0px_16px_0px_#57FF8566] sm:gap-6 sm:rounded-[18px] sm:px-6 sm:py-4"
     >
       {data.thumbnail ? (
         <Image
@@ -124,7 +124,7 @@ const Item = ({ data }: { data: RecruitmentList }) => {
           className="h-14 w-14 rounded-sm object-cover object-top sm:h-27 sm:w-27 sm:rounded-xl"
         />
       ) : (
-        <div className="bg-background flex h-14 w-14 items-center justify-center rounded-sm p-4 sm:h-27 sm:w-27 sm:rounded-xl">
+        <div className="bg-surface-base flex h-14 w-14 items-center justify-center rounded-sm p-4 sm:h-27 sm:w-27 sm:rounded-xl">
           <Logo />
         </div>
       )}
@@ -136,7 +136,7 @@ const Item = ({ data }: { data: RecruitmentList }) => {
         </div>
       </div>
       {data.status === 'RECRUITING' && (
-        <div className="bg-background shrink-0 rounded-[30px] p-2 text-base/4 font-semibold whitespace-nowrap text-white sm:rounded-[60px] sm:px-10 sm:py-4 sm:text-xl/8">D-{data.dday}</div>
+        <div className="bg-surface-base shrink-0 rounded-[30px] p-2 text-base/4 font-semibold whitespace-nowrap text-white sm:rounded-[60px] sm:px-10 sm:py-4 sm:text-xl/8">D-{data.dday}</div>
       )}
       {data.status !== 'RECRUITING' && <div className="absolute inset-0 z-20 bg-black/30" />}
     </Link>

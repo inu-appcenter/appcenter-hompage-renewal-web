@@ -38,9 +38,9 @@ export const MembersList = ({ initialMembers, generationData }: MembersListProps
 
   return (
     <>
-      <section className="border-border flex justify-between border-y py-3 sm:h-[15vh] sm:py-0">
+      <section className="border-line-default flex justify-between border-y py-3 sm:h-[15vh] sm:py-0">
         <div className="flex items-center gap-2 sm:gap-10">
-          <span className="text-custom-gray-600 text-[0.75rem]/3 sm:text-[1.5rem]/4">PART</span>
+          <span className="text-fg-faint text-[0.75rem]/3 sm:text-[1.5rem]/4">PART</span>
           <div className="flex gap-0.5 sm:gap-0">
             {PARTS.map((part) => {
               const isActive = selectedPart === part;
@@ -49,12 +49,12 @@ export const MembersList = ({ initialMembers, generationData }: MembersListProps
                   key={part}
                   onClick={() => setSelectedPart(part)}
                   className={cn(
-                    'group border-border relative overflow-hidden border px-2 py-1 text-[0.625rem]/2.5 font-medium transition-all sm:border-2 sm:px-8 sm:py-4 sm:text-[1.5rem]/6',
+                    'group border-line-default relative overflow-hidden border px-2 py-1 text-[0.625rem]/2.5 font-medium transition-all sm:border-2 sm:px-8 sm:py-4 sm:text-[1.5rem]/6',
                     isActive ? 'border-brand-primary-cta' : 'hover:border-white'
                   )}
                 >
                   {isActive && <motion.div layoutId="activePartBg" className="absolute inset-0 bg-[#08341F]" transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }} />}
-                  <span className={cn('relative z-10 transition-colors duration-300', isActive ? 'text-brand-primary-cta' : 'text-custom-gray-500 group-hover:text-white')}>{part}</span>
+                  <span className={cn('relative z-10 transition-colors duration-300', isActive ? 'text-brand-primary-cta' : 'text-fg-subtle group-hover:text-white')}>{part}</span>
                 </button>
               );
             })}
@@ -66,7 +66,7 @@ export const MembersList = ({ initialMembers, generationData }: MembersListProps
       <AnimatePresence mode="wait">
         {isEmpty ? (
           <motion.div key="no-data" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex h-[30vh] items-center justify-center">
-            <span className="text-custom-gray-600 text-[1rem] sm:text-[2rem]">해당 조건에 맞는 멤버가 없습니다</span>
+            <span className="text-fg-faint text-[1rem] sm:text-[2rem]">해당 조건에 맞는 멤버가 없습니다</span>
           </motion.div>
         ) : (
           <motion.section
@@ -92,11 +92,11 @@ function MemberSection({ title, members, activeYear }: { title: string; members:
   return (
     <div className="flex flex-col">
       <div className="flex items-center py-5 sm:py-10">
-        <span className="text-custom-gray-600 shrink-0 px-1.5 py-0.75 text-[0.75rem]/3 sm:px-8 sm:py-5 sm:text-[1.625rem]/6.5">{title}</span>
+        <span className="text-fg-faint shrink-0 px-1.5 py-0.75 text-[0.75rem]/3 sm:px-8 sm:py-5 sm:text-[1.625rem]/6.5">{title}</span>
         <motion.span layout className="text-brand-primary-cta border-brand-primary-cta border p-0.75 text-[0.625rem]/2.5 font-medium sm:p-3 sm:text-[1.625rem]/6.5">
           {members.length}
         </motion.span>
-        <hr className="text-border ml-4 w-full" />
+        <hr className="text-line-default ml-4 w-full" />
       </div>
       <motion.div layout className="grid grid-cols-1 gap-2.5 sm:gap-10 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">

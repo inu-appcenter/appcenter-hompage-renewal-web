@@ -21,10 +21,10 @@ export const LocationSection = () => {
             <Map center={POSITION} style={{ width: '100%', height: '100%' }} level={3}>
               <CustomOverlayMap position={POSITION}>
                 <div className="flex flex-col items-center">
-                  <span className="bg-background text-brand-primary-cta mb-2 rounded-lg px-4 py-2 text-sm font-bold whitespace-nowrap shadow-lg">인천대학교 앱센터</span>
+                  <span className="bg-surface-base text-brand-primary-cta mb-2 rounded-lg px-4 py-2 text-sm font-bold whitespace-nowrap shadow-lg">인천대학교 앱센터</span>
                   <div className="relative flex h-10 w-10 items-center justify-center">
                     <div className="bg-brand-primary-cta absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
-                    <div className="bg-background relative flex h-10 w-10 items-center justify-center rounded-full shadow-md">
+                    <div className="bg-surface-base relative flex h-10 w-10 items-center justify-center rounded-full shadow-md">
                       <Logo className="h-6 w-6" />
                     </div>
                   </div>
