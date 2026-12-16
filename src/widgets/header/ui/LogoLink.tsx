@@ -23,7 +23,7 @@ export function LogoLink() {
 
   return (
     <Link href="/" aria-label="홈으로 가기" onClick={(e) => handleScroll(e, '/#home')}>
-      <Logo className="w-8 sm:w-16" />
+      <Logo className="h-auto w-8 sm:h-21.25 sm:w-auto" />
     </Link>
   );
 }
