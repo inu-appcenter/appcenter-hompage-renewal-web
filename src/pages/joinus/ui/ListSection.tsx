@@ -86,7 +86,7 @@ function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) 
             aria-label={`리스트 ${number}로 이동`}
             key={number}
             onClick={() => onPageChange(number)}
-            className={`group relative flex h-8 w-8 items-center justify-center text-[16px] font-semibold transition-colors sm:text-lg ${currentPage === number ? 'text-brand-primary-cta' : 'hover:text-brand-primary-cta/80 text-white'} `}
+            className={`text-body-1 group relative flex h-8 w-8 items-center justify-center transition-colors ${currentPage === number ? 'text-brand-primary-cta' : 'hover:text-brand-primary-cta/80 text-white'} `}
           >
             {number}
             <div className={`bg-brand-primary-cta absolute right-0 bottom-0 left-0 mx-auto h-0.5 w-4 origin-center scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100`} />
@@ -131,8 +131,8 @@ const Item = ({ data }: { data: RecruitmentList }) => {
       <div className="flex min-w-0 flex-1 flex-col items-start gap-2 sm:flex-row sm:gap-8">
         <StatusBadge status={data.status} />
         <div className="flex w-full flex-col items-start gap-1 sm:gap-2">
-          <span className="text-brand-primary-cta line-clamp-1 text-base/4 font-semibold sm:text-[1.75rem]/7">{data.title}</span>
-          <div className="line-clamp-1 gap-2 text-sm/3.5 text-white sm:text-[1.25rem]/5">{data.fieldNames.join(', ')}</div>
+          <span className="text-title-1 text-brand-primary-cta line-clamp-1">{data.title}</span>
+          <div className="text-body-3 line-clamp-1 gap-2 text-white">{data.fieldNames.join(', ')}</div>
         </div>
       </div>
       {data.status === 'RECRUITING' && (

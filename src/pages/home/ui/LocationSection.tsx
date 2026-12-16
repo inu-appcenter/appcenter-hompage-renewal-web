@@ -36,17 +36,17 @@ export const LocationSection = () => {
 
         <div className="flex flex-col justify-center gap-16">
           <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-8">
-            <span className="border-brand-secondary-light text-brand-secondary-light bg-surface-elevated rounded-[2.5rem] border px-4 py-2 text-[1rem]/4 font-bold whitespace-nowrap sm:px-8 sm:py-2.5 sm:text-[1.75rem]/7">
+            <span className="text-title-1 border-brand-secondary-light text-brand-secondary-light bg-surface-elevated rounded-[2.5rem] border px-4 py-2 font-bold whitespace-nowrap sm:px-8 sm:py-2.5">
               주소
             </span>
-            <p className="text-[1rem] text-white sm:text-xl">인천광역시 아카데미로119 4호관 정보전산원(BM컨텐츠관) 107호</p>
+            <p className="text-body-3 text-white">인천광역시 아카데미로119 4호관 정보전산원(BM컨텐츠관) 107호</p>
           </div>
 
           <div className="flex flex-col items-start gap-2 sm:flex-row sm:gap-8">
-            <span className="border-brand-secondary-light text-brand-secondary-light bg-surface-elevated rounded-[2.5rem] border px-4 py-2 text-[1rem]/4 font-bold whitespace-nowrap sm:px-12 sm:py-2.5 sm:text-[1.75rem]/7">
+            <span className="text-title-1 border-brand-secondary-light text-brand-secondary-light bg-surface-elevated rounded-[2.5rem] border px-4 py-2 font-bold whitespace-nowrap sm:px-12 sm:py-2.5">
               오시는 길
             </span>
-            <ul className="mt-1 flex flex-col gap-2 text-[1rem] text-white sm:mt-4 sm:text-xl">
+            <ul className="text-body-3 mt-1 flex flex-col gap-2 text-white sm:mt-4">
               <li>
                 지하철 <span className="rounded-lg bg-sky-600 px-1">인천1</span> 인천대입구역 하차 후
               </li>

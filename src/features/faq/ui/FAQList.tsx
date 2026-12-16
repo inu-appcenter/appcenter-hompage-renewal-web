@@ -25,7 +25,7 @@ export const FAQList = ({ data }: { data: Faq[] }) => {
           <button
             aria-label={`FAQ 카테고리 ${category} 선택`}
             key={category}
-            className={`relative cursor-pointer rounded-2xl text-[1rem]/4 font-bold transition-all duration-300 sm:text-2xl/6 ${
+            className={`text-title-2 relative cursor-pointer rounded-2xl transition-all duration-300 ${
               selectedCategory === category ? 'text-brand-primary-cta' : 'text-fg-tertiary hover:text-brand-primary-light'
             }`}
             onClick={() => handleCategoryChange(category)}
@@ -60,7 +60,7 @@ export const FAQList = ({ data }: { data: Faq[] }) => {
         </AnimatePresence>
 
         {filteredData.length === 0 && (
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-10 text-center text-[10px] text-white sm:text-xl/7">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-body-3 mt-10 text-center text-white">
             {selectedCategory} 파트의 FAQ가 없습니다.
           </motion.p>
         )}
@@ -94,8 +94,8 @@ const FAQItem = ({ data, isOpen, onToggle }: FAQItemProps) => {
         aria-controls={contentId}
         className="text-fg-tertiary group-hover:text-brand-primary-light bg-surface-elevated flex w-full cursor-pointer flex-row items-center justify-between gap-2 rounded-lg px-5 py-4 text-left sm:rounded-2xl"
       >
-        <span className="text-[1rem]/6 transition-colors sm:text-xl/7">
-          <span className="text-[28px]/7 font-bold">Q.</span> {data.question}
+        <span className="text-body-3 transition-colors">
+          <span className="text-title-1 font-bold">Q.</span> {data.question}
         </span>
         <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.3 }}>
           <ChevronDown className="h-6 w-6" aria-hidden="true" />

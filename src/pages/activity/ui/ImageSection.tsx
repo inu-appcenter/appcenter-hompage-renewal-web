@@ -59,7 +59,7 @@ export const ImageSection = ({ data }: { data: ActivityContent }) => {
           ))}
         </div>
 
-        <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.3 }} className="text-fg-secondary text-[1rem]/6 sm:px-32 sm:text-xl/7">
+        <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.3 }} className="text-body-3 text-fg-secondary sm:px-32">
           {data.text}
         </motion.p>
       </div>

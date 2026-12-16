@@ -13,20 +13,20 @@ export const LandingSection = () => {
   return (
     <section id="home" className="relative flex h-screen flex-col items-center justify-end gap-7 pb-60 sm:items-start sm:justify-center sm:gap-5 sm:pb-0">
       <BackgroundAnimation />
-      <h1 aria-label="APP CENTER" className="text-fg-secondary font-product-design pl-2 text-[2.5rem]/10 whitespace-nowrap uppercase sm:text-[7.5rem]/30">
+      <h1 aria-label="APP CENTER" className="text-brand-hero text-fg-secondary font-product-design pl-2 whitespace-nowrap uppercase">
         <ScrambleText text="APP " />
         <span className="text-brand-primary-light">
           <ScrambleText text="CENTER" />
         </span>
       </h1>
-      <p className="text-fg-tertiary text-center text-[0.875rem] whitespace-nowrap sm:text-left sm:text-xl/8">
+      <p className="text-body-3 text-fg-tertiary text-center whitespace-nowrap sm:text-left">
         {`오랫동안 사용되어 온 앱센터가 정보전산원 산하 `}
         <br className="sm:hidden" />
         {`AI 빅데이터 센터에 소속된 IT 이노베이션 랩으로 `}
         <br className="sm:hidden" />
         {`명칭이 변경되었습니다.`}
       </p>
-      <div className="text-fg-tertiary hidden text-[1.875rem]/7.5 sm:inline-block">
+      <div className="text-headline-2 text-fg-tertiary hidden sm:inline-block">
         <span className="text-brand-primary-cta">앱센터</span>는 인천대학교 IT동아리로,
       </div>
       <p className="text-fg-tertiary mb-6 hidden text-center whitespace-pre-line sm:inline-block sm:text-left sm:text-xl/8">
@@ -36,7 +36,7 @@ export const LandingSection = () => {
       {/** 데스크탑인 경우 */}
       <div className="hidden sm:inline-block">
         <AnimationButton href="/joinus" prefetch={true} onClick={trackJoinusCtaClick}>
-          <span className="text-fg-tertiary text-[1rem]/4 font-semibold">앱센터 모집 지원하러 가기</span>
+          <span className="text-body-4 text-fg-tertiary">앱센터 모집 지원하러 가기</span>
         </AnimationButton>
       </div>
 

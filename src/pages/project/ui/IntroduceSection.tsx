@@ -50,7 +50,7 @@ const SelectButton = ({ text, onClick, isSelected }: { text: string; onClick: ()
         <Plus className={`h-3 w-3 sm:h-7 sm:w-7 ${isSelected ? 'text-brand-primary-cta' : 'text-fg-secondary'}`} strokeWidth={1} />
       </motion.div>
 
-      <span className="relative z-10 text-[12px] whitespace-nowrap sm:text-2xl">{text}</span>
+      <span className="text-title-2 relative z-10 whitespace-nowrap">{text}</span>
     </button>
   );
 };
@@ -77,7 +77,7 @@ const Stacks = ({ data }: { data: Project }) => {
           data.stacks.map((stack) => (
             <div key={stack.name} className="bg-surface-neutral flex shrink-0 items-center gap-2 rounded-full px-1.5 py-1 sm:px-3 sm:py-2">
               <img src={stack.icon} alt={`${stack.name} icon`} className="h-2 w-2 object-contain sm:h-4 sm:w-4" />
-              <span className="text-fg-muted text-[8px] font-medium sm:text-lg">{stack.name}</span>
+              <span className="text-body-2 text-fg-muted">{stack.name}</span>
             </div>
           ))}
       </div>
@@ -108,16 +108,16 @@ const Groups = ({ data }: { data: Groups[] }) => {
     <div className="flex h-full w-full flex-wrap justify-between px-4 sm:px-8 xl:px-24">
       {Object.entries(groupedByPart).map(([part, members]) => (
         <div key={part} className="flex shrink-0 flex-col items-start gap-3 rounded-full px-3 py-2 sm:gap-6">
-          <span className="text-brand-primary-cta text-[0.625rem]/2.5 font-semibold uppercase sm:text-lg">{part}</span>
+          <span className="text-body-1 text-brand-primary-cta uppercase">{part}</span>
           <div className="flex flex-col items-center gap-2 sm:gap-10">
             {members.map((member) => (
               <div key={member.member} className="flex flex-row items-center gap-2 sm:gap-4">
                 {member.profileImage ? (
                   <img src={member.profileImage} alt={`${member.member} profile`} className="h-5 w-5 rounded-full object-cover sm:h-15 sm:w-15" />
                 ) : (
-                  <div className="bg-surface-muted flex h-5 w-5 items-center justify-center rounded-full text-[0.625rem]/2.5 font-bold sm:h-15 sm:w-15 sm:text-2xl">{member.member.charAt(0)}</div>
+                  <div className="text-title-2 bg-surface-muted flex h-5 w-5 items-center justify-center rounded-full sm:h-15 sm:w-15">{member.member.charAt(0)}</div>
                 )}
-                <span className="text-[0.625rem]/2.5 text-white sm:text-xl">{member.member}</span>
+                <span className="text-body-3 text-white">{member.member}</span>
               </div>
             ))}
           </div>

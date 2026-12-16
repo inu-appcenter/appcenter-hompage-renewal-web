@@ -22,12 +22,12 @@ function OtherRecruitmentsContent() {
   return (
     <section className="group/section relative my-32 flex flex-col gap-3 sm:gap-12">
       <div className="flex flex-row items-start justify-between gap-6">
-        <h2 className="text-brand-primary-cta text-base/4 font-bold sm:text-[4rem]/16">Other Recruits</h2>
+        <h2 className="text-display-1 text-brand-primary-cta">Other Recruits</h2>
 
         <Link
           href="/joinus//#list"
           aria-label="모집 공고 목록으로 이동"
-          className="text-brand-primary-cta border-brand-primary-cta bg-surface-elevated flex items-center gap-2 rounded-full border px-2 py-1 text-[9px] font-medium shadow-[0px_0px_4px_0px_#57FF8566] transition-transform hover:scale-105 active:scale-95 sm:px-6 sm:py-3 sm:text-[1.125rem]/4.5 sm:shadow-[0px_0px_16px_0px_#57FF8566]"
+          className="text-body-2 text-brand-primary-cta border-brand-primary-cta bg-surface-elevated flex items-center gap-2 rounded-full border px-2 py-1 shadow-[0px_0px_4px_0px_#57FF8566] transition-transform hover:scale-105 active:scale-95 sm:px-6 sm:py-3 sm:shadow-[0px_0px_16px_0px_#57FF8566]"
         >
           <Menu strokeWidth={1.5} className="hidden scale-x-120 sm:inline-block sm:h-6 sm:w-7" />
           목록으로

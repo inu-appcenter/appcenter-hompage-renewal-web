@@ -16,7 +16,7 @@ export async function MembersPage() {
   return (
     <>
       <section className="flex flex-col justify-end gap-10 pt-40 pb-16 sm:h-[65vh] sm:pt-0">
-        <h1 aria-label="APP CENTER" className="text-fg-secondary font-product-design pl-2 text-[40px] whitespace-nowrap uppercase sm:text-[6rem]/24">
+        <h1 aria-label="APP CENTER" className="text-brand-hero text-fg-secondary font-product-design pl-2 whitespace-nowrap uppercase">
           <span className="text-brand-primary-light">
             <ScrambleText text="M" />
           </span>
@@ -24,11 +24,11 @@ export async function MembersPage() {
         </h1>
         <div className="flex flex-row gap-5 sm:gap-20">
           {ABOUT.map((item, index) => (
-            <div key={index} className="flex flex-col gap-6 text-[20px]">
-              <span className="text-brand-primary-light font-tokyo text-[2rem]/8 font-bold sm:text-[100px]/25">
+            <div key={index} className="text-body-3 flex flex-col gap-6">
+              <span className="text-display-1 text-brand-primary-light font-tokyo">
                 <ScrambleText text={item.subNumber.toString()} />
               </span>
-              <span className="text-fg-faint text-[0.75rem]/3 sm:text-[1.5rem]/6">{item.title}</span>
+              <span className="text-title-2 text-fg-faint">{item.title}</span>
             </div>
           ))}
         </div>

@@ -40,7 +40,7 @@ export const MembersList = ({ initialMembers, generationData }: MembersListProps
     <>
       <section className="border-line-default flex justify-between border-y py-3 sm:h-[15vh] sm:py-0">
         <div className="flex items-center gap-2 sm:gap-10">
-          <span className="text-fg-faint text-[0.75rem]/3 sm:text-[1.5rem]/4">PART</span>
+          <span className="text-title-2 text-fg-faint">PART</span>
           <div className="flex gap-0.5 sm:gap-0">
             {PARTS.map((part) => {
               const isActive = selectedPart === part;
@@ -66,7 +66,7 @@ export const MembersList = ({ initialMembers, generationData }: MembersListProps
       <AnimatePresence mode="wait">
         {isEmpty ? (
           <motion.div key="no-data" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex h-[30vh] items-center justify-center">
-            <span className="text-fg-faint text-[1rem] sm:text-[2rem]">해당 조건에 맞는 멤버가 없습니다</span>
+            <span className="text-headline-2 text-fg-faint">해당 조건에 맞는 멤버가 없습니다</span>
           </motion.div>
         ) : (
           <motion.section
@@ -92,8 +92,8 @@ function MemberSection({ title, members, activeYear }: { title: string; members:
   return (
     <div className="flex flex-col">
       <div className="flex items-center py-5 sm:py-10">
-        <span className="text-fg-faint shrink-0 px-1.5 py-0.75 text-[0.75rem]/3 sm:px-8 sm:py-5 sm:text-[1.625rem]/6.5">{title}</span>
-        <motion.span layout className="text-brand-primary-cta border-brand-primary-cta border p-0.75 text-[0.625rem]/2.5 font-medium sm:p-3 sm:text-[1.625rem]/6.5">
+        <span className="text-title-1 text-fg-faint shrink-0 px-1.5 py-0.75 sm:px-8 sm:py-5">{title}</span>
+        <motion.span layout className="text-title-1 text-brand-primary-cta border-brand-primary-cta border p-0.75 font-medium sm:p-3">
           {members.length}
         </motion.span>
         <hr className="text-line-default ml-4 w-full" />

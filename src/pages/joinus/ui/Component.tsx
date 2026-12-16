@@ -40,7 +40,7 @@ export function RecruitmentCard({ data, isActive, source }: { data: RecruitmentL
         <StatusBadge status={data.status} />
         {data.status === 'RECRUITING' && <span className="hidden text-sm/3.5 font-semibold text-white sm:block sm:text-xl/8">D-{data.dday}</span>}
       </div>
-      <div className="text-brand-primary-cta line-clamp-2 text-sm font-semibold sm:text-[28px]">{data.title}</div>
+      <div className="text-title-1 text-brand-primary-cta line-clamp-2">{data.title}</div>
       <hr className="border-white" />
       <div className="line-clamp-2 text-sm text-white sm:mb-10 sm:text-xl">{data.fieldNames.join(', ')}</div>
       {data.status !== 'RECRUITING' && <div className="absolute inset-0 z-20 bg-black/30" />}
@@ -63,11 +63,11 @@ export function ApplyButton({ recruitmentId, title, capacity, applyLink }: { rec
 export function StatusBadge({ status }: { status: RecruitmentList['status'] }) {
   switch (status) {
     case 'RECRUITING':
-      return <div className="bg-brand-primary-cta text-surface-base w-fit rounded-[28px] px-2 py-1.5 text-sm/3.5 whitespace-nowrap sm:px-3 sm:py-2 sm:text-[1rem]/4">모집중</div>;
+      return <div className="text-body-5 bg-brand-primary-cta text-surface-base w-fit rounded-[28px] px-2 py-1.5 whitespace-nowrap sm:px-3 sm:py-2">모집중</div>;
     case 'CLOSED':
-      return <div className="bg-surface-muted w-fit rounded-[28px] px-2 py-1.5 text-sm/3.5 whitespace-nowrap text-black sm:px-3 sm:py-2 sm:text-[1rem]/4">모집완료</div>;
+      return <div className="text-body-5 bg-surface-muted w-fit rounded-[28px] px-2 py-1.5 whitespace-nowrap text-black sm:px-3 sm:py-2">모집완료</div>;
     case 'WAITING':
-      return <div className="bg-surface-muted w-fit rounded-[28px] px-2 py-1.5 text-sm/3.5 whitespace-nowrap text-black sm:px-3 sm:py-2 sm:text-[1rem]/4">모집 대기중</div>;
+      return <div className="text-body-5 bg-surface-muted w-fit rounded-[28px] px-2 py-1.5 whitespace-nowrap text-black sm:px-3 sm:py-2">모집 대기중</div>;
     default:
       return null;
   }

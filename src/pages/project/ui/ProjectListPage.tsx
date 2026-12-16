@@ -22,7 +22,7 @@ export async function ProjectListPage() {
 
   return (
     <section className="flex flex-col items-center py-30 sm:py-40">
-      <h1 className="font-product-design text-[1.5rem]/6 text-white sm:text-[4rem]/6">
+      <h1 className="text-brand-page-title font-product-design text-white">
         <span className="text-brand-primary-cta">P</span>roject
       </h1>
 

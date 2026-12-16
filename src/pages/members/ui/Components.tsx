@@ -39,20 +39,20 @@ export const MemberCard = ({ member, activeYear }: ItemProps) => {
                 <img src={member.profileImage} alt={member.name} className="h-full w-full object-cover" />
               ) : (
                 <div className="bg-surface-base border-line-default flex h-full w-full items-center justify-center border-2">
-                  <span className="text-fg-muted font-medium sm:text-[2rem]/8">{member.name.substring(1, 3)}</span>
+                  <span className="text-headline-2 text-fg-muted font-medium">{member.name.substring(1, 3)}</span>
                 </div>
               )}
             </div>
 
             <div className="hidden items-end gap-4 sm:flex sm:flex-col">
-              <span className="border-brand-primary-cta text-brand-primary-cta border-2 bg-[#08341F] p-3 text-[1.25rem]/5 font-medium">{groupData.role}</span>
-              <span className="border-2 border-(--part-color) p-3 text-[1.25rem]/5 font-medium text-(--part-color)">{groupData.part}</span>
+              <span className="text-body-2 border-brand-primary-cta text-brand-primary-cta border-2 bg-[#08341F] p-3">{groupData.role}</span>
+              <span className="text-body-2 border-2 border-(--part-color) p-3 text-(--part-color)">{groupData.part}</span>
             </div>
           </div>
 
           <div className="flex flex-col gap-1 sm:gap-2.5">
-            <span className="text-[0.875rem]/2.5 font-semibold text-white sm:text-[2rem]/8">{member.name}</span>
-            <div className="text-fg-faint flex items-center text-[0.625rem]/2.5 sm:text-[1.25rem]/5">
+            <span className="text-headline-2 font-semibold text-white">{member.name}</span>
+            <div className="text-body-3 text-fg-faint flex items-center">
               {member.department && (
                 <>
                   <span className="line-clamp-1">{member.department}</span>
@@ -64,8 +64,8 @@ export const MemberCard = ({ member, activeYear }: ItemProps) => {
           </div>
           <div className="ml-auto sm:ml-0">
             <div className="flex items-end gap-0.5 sm:hidden">
-              <span className="border-brand-primary-cta text-brand-primary-cta border bg-[#08341F] p-1 text-[0.625rem]/2.5 font-medium whitespace-nowrap">{groupData.role}</span>
-              <span className="border border-(--part-color) p-1 text-[0.625rem]/2.5 font-medium whitespace-nowrap text-(--part-color)">{groupData.part}</span>
+              <span className="text-caption-2 border-brand-primary-cta text-brand-primary-cta border bg-[#08341F] p-1 font-medium whitespace-nowrap">{groupData.role}</span>
+              <span className="text-caption-2 border border-(--part-color) p-1 font-medium whitespace-nowrap text-(--part-color)">{groupData.part}</span>
             </div>
             <div className="mt-3 flex flex-row-reverse gap-1 sm:flex-row sm:gap-3">
               {member.projects.map((project, index) => (
@@ -88,8 +88,8 @@ export const FlipedContent = ({ member, groupData }: { member: MemberWithGenerat
     >
       <div className="flex w-full flex-row justify-between sm:flex-col sm:gap-3">
         <div className="flex flex-col gap-1 sm:gap-3">
-          <span className="text-[0.625rem]/2.5 font-semibold text-white sm:text-[2rem]/8">{member.name}</span>
-          <div className="text-fg-faint flex items-center text-[0.625rem]/2.5 sm:text-[1.25rem]/5">
+          <span className="text-headline-2 font-semibold text-white">{member.name}</span>
+          <div className="text-body-3 text-fg-faint flex items-center">
             <span className="line-clamp-1">{member.department}</span>
             <Dot className="h-2 w-2 sm:h-6 sm:w-6" />
             <span className="text-brand-primary-cta whitespace-nowrap">{groupData.year}기</span>
@@ -124,7 +124,7 @@ export const FlipedContent = ({ member, groupData }: { member: MemberWithGenerat
           )}
         </div>
       </div>
-      <span className="sm:text-fg-subtle text-[0.625rem]/2.5 whitespace-pre-line text-white sm:text-[1.5rem]/8">{member.description || `안녕하세요 \n ${member.name}입니다`}</span>
+      <span className="text-title-2 sm:text-fg-subtle whitespace-pre-line text-white">{member.description || `안녕하세요 \n ${member.name}입니다`}</span>
     </div>
   );
 };
@@ -146,7 +146,7 @@ export const IntroduceBlock = ({ part }: { part: string }) => {
           >
             <Hello className="mb-5 h-2 w-2 sm:h-8 sm:w-8" />
           </motion.div>
-          <p className="text-fg-secondary text-[14px]/4 font-bold sm:text-[56px]/17">
+          <p className="text-display-1 text-fg-secondary">
             안녕하세요! <br />
             <span className="text-brand-primary-cta">{partData.partName} 파트</span>입니다.
           </p>
@@ -156,18 +156,18 @@ export const IntroduceBlock = ({ part }: { part: string }) => {
 
       <div className="flex w-full items-start gap-2.5 sm:gap-12">
         <div className="bg-surface-elevated flex h-19 flex-1 flex-col justify-end rounded-md px-3 py-2.5 sm:h-79 sm:rounded-2xl sm:px-12 sm:py-10">
-          <p className="text-fg-secondary text-[12px]/4 font-medium whitespace-pre-line sm:text-[44px]/15">{partData.description}</p>
+          <p className="text-headline-1 text-fg-secondary font-medium whitespace-pre-line">{partData.description}</p>
         </div>
 
         <div className="bg-surface-elevated flex h-19 flex-col rounded-md p-2 sm:h-79 sm:rounded-2xl sm:px-8 sm:py-9.5">
-          <p className="text-brand-secondary-light text-[8px]/1.5 sm:text-[20px]/6">이런 기술 스택을 주로 이용합니다.</p>
+          <p className="text-body-3 text-brand-secondary-light">이런 기술 스택을 주로 이용합니다.</p>
           <div className="flex flex-1 flex-col justify-end gap-0.5 sm:gap-4">
             {partData.techStack.map((tech, index) => (
               <div key={index} className="space-y-1">
-                <div className="text-brand-secondary-light border-brand-secondary-light/40 sm:border-brand-secondary-light flex h-2 w-2 items-center justify-center rounded-full border text-[6px] sm:h-6 sm:w-6 sm:text-sm">
+                <div className="text-caption-3 text-brand-secondary-light border-brand-secondary-light/40 sm:border-brand-secondary-light flex h-2 w-2 items-center justify-center rounded-full border sm:h-6 sm:w-6">
                   {index + 1}
                 </div>
-                <p className="text-fg-secondary text-[10px]/3 font-semibold sm:text-[42px]/14.5">{tech}</p>
+                <p className="text-headline-1 text-fg-secondary font-semibold">{tech}</p>
               </div>
             ))}
           </div>

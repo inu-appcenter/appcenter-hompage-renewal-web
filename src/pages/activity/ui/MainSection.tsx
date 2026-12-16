@@ -10,15 +10,15 @@ export const MainSection = ({ data }: { data: Activity }) => {
           <Image src={data.thumbnail} alt="메인 이미지" quality={75} fill className="object-cover opacity-10" placeholder="blur" blurDataURL={BLUR_DATA_URL} />
         </div>
         <div className="flex flex-col gap-2 sm:gap-10">
-          <h1 className="text-brand-primary-cta text-[2rem]/8 font-bold sm:text-[6rem]/24">{data.title}</h1>
-          <h2 className="text-fg-secondary text-[1rem]/4 font-bold sm:pl-2.5 sm:text-[1.5rem]/6">{data.titleEng}</h2>
+          <h1 className="text-display-1 text-brand-primary-cta">{data.title}</h1>
+          <h2 className="text-title-2 text-fg-secondary sm:pl-2.5">{data.titleEng}</h2>
         </div>
         <div className="flex min-w-fit flex-col items-end gap-1 sm:gap-3">
           <Item title="Date" subTitle={new Date(data.createdDate).toLocaleDateString()} />
           <Item title="작성자" subTitle={data.author} />
         </div>
       </div>
-      <p className="text-fg-secondary sm:w-135 sm:text-[1rem]/6">{data.body}</p>
+      <p className="text-body-5 text-fg-secondary sm:w-135">{data.body}</p>
     </section>
   );
 };
@@ -26,8 +26,8 @@ export const MainSection = ({ data }: { data: Activity }) => {
 const Item = ({ title, subTitle }: { title: string; subTitle: string }) => {
   return (
     <div className="flex flex-row gap-2 sm:gap-5">
-      <p className="text-brand-primary-cta text-[0.625rem]/2.5 sm:text-xl/7">{title}</p>
-      <p className="text-fg-secondary text-[0.625rem]/2.5 sm:text-xl/7">{subTitle}</p>
+      <p className="text-body-3 text-brand-primary-cta">{title}</p>
+      <p className="text-body-3 text-fg-secondary">{subTitle}</p>
     </div>
   );
 };

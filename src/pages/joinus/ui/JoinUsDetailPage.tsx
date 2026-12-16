@@ -34,7 +34,7 @@ export async function JoinUsDetailPage({ params }: { params: Promise<{ id: numbe
     <>
       <section className="flex flex-col justify-center pt-35">
         <StatusBadge status={recruitmentData.status} />
-        <h1 className="mt-2 mb-12 text-xl/5 font-bold text-white sm:text-[2.5rem]/10">{recruitmentData.title}</h1>
+        <h1 className="text-headline-1 mt-2 mb-12 text-white">{recruitmentData.title}</h1>
 
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-40">
           <div className="relative flex-1">
@@ -62,7 +62,7 @@ export async function JoinUsDetailPage({ params }: { params: Promise<{ id: numbe
               <div className="text-base font-semibold sm:text-2xl/6">모집 분야</div>
               <div className="flex flex-wrap gap-2.5 sm:gap-5">
                 {recruitmentData.fields.map((role, index) => (
-                  <span key={index} className="border-brand-primary-cta text-brand-primary-cta rounded-full border px-2 py-1 text-[0.875rem]/3.5 sm:px-4 sm:py-1.5 sm:text-sm">
+                  <span key={index} className="text-caption-3 border-brand-primary-cta text-brand-primary-cta rounded-full border px-2 py-1 sm:px-4 sm:py-1.5">
                     {role.name}
                   </span>
                 ))}
