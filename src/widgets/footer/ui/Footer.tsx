@@ -4,54 +4,50 @@ import { Mail, Instagram, Github } from 'lucide-react';
 import { KakaoIcon } from 'shared/icon/KakaoIcon';
 import { Logo } from 'shared/icon/Logo';
 
+const CONTACTS = [
+  { href: 'https://pf.kakao.com/_xgxaSLd', label: '앱센터 카카오톡 채널 방문하기', Icon: KakaoIcon, external: true },
+  { href: 'https://instagram.com/inuappcenter', label: '앱센터 인스타그램 방문하기', Icon: Instagram, external: true },
+  { href: 'https://github.com/inu-appcenter', label: '앱센터 GitHub 방문하기', Icon: Github, external: true },
+  { href: 'mailto:inuappcenter@gmail.com', label: '앱센터 이메일 보내기', Icon: Mail, external: false }
+];
+
+// Figma Footer(4059:55)
 export const Footer = () => {
   return (
-    <footer className="bg-surface-card relative w-full px-6 py-10 sm:px-10 sm:py-16">
-      <div className="mx-auto flex max-w-380 flex-col items-center justify-between gap-4 sm:max-w-400 sm:flex-row sm:items-start sm:gap-10">
-        <div className="flex flex-col items-center gap-2 sm:items-start sm:gap-6">
-          <div className="flex items-center gap-3">
-            <Logo className="h-8 w-8 sm:h-10 sm:w-10" />
-            <span className="font-montserrat text-fg-secondary font-product-design pl-1 text-2xl sm:text-4xl">
-              APP <span className="text-brand-primary-light">CENTER</span>
+    <footer className="relative w-full px-6 py-10 sm:px-[max(2.5rem,calc((100%-90rem)/2))] sm:py-20">
+      <div className="flex flex-col items-center justify-between gap-6 sm:flex-row sm:items-center sm:gap-10">
+        <div className="flex flex-col items-center gap-4 sm:items-start sm:gap-10">
+          <div className="flex items-end gap-3 sm:gap-5">
+            <Logo className="h-8 w-auto sm:h-13.25" />
+            <span className="text-brand-logo font-product-design text-fg-secondary">
+              <span className="text-brand-primary-cta">IT</span> Innovation <span className="text-brand-primary-cta">lab</span>
             </span>
           </div>
 
-          <div className="flex flex-col gap-2 text-center sm:text-left">
-            <p className="text-fg-subtle text-sm sm:text-base">인천대학교 IT 이노베이션 랩</p>
-            <p className="text-fg-subtle text-sm sm:text-base">인천광역시 아카데미로119 4호관 정보전산원(BM컨텐츠관) 107호</p>
-          </div>
+          <p className="text-body-5 text-fg-subtle text-center sm:text-left">
+            인천대학교 IT 이노베이션 랩
+            <br />
+            인천광역시 아카데미로119 4호관 정보전산원(BM컨텐츠관) 107호
+          </p>
 
-          <p className="text-fg-faint mt-4 text-xs sm:text-sm">© Copyright 2026 INU App Center. All rights reserved.</p>
+          <p className="text-caption-3 text-fg-faint">© Copyright 2026 INU IT Innovation LAB. All rights reserved.</p>
         </div>
 
-        <div className="flex flex-col items-center gap-4 sm:items-end">
-          <h4 className="text-fg-muted mt-2 text-xs font-semibold uppercase sm:mt-8 sm:text-sm">Contact Us</h4>
+        <div className="flex flex-col items-center gap-4 sm:items-start">
+          <h4 className="text-caption-2 text-fg-muted">Contact Us</h4>
 
           <div className="flex items-center gap-6">
-            <Link
-              href="https://pf.kakao.com/_xgxaSLd"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-fg-subtle transition-colors hover:text-yellow-300"
-              aria-label="앱센터 카카오톡 채널 방문하기"
-            >
-              <KakaoIcon className="h-8 w-8 sm:h-10 sm:w-10" />
-            </Link>
-            <Link
-              href="https://instagram.com/inuappcenter"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-fg-subtle transition-colors hover:text-fuchsia-500"
-              aria-label="앱센터 인스타그램 방문하기"
-            >
-              <Instagram className="h-8 w-8 sm:h-10 sm:w-10" />
-            </Link>
-            <Link href="https://github.com/inu-appcenter" target="_blank" rel="noopener noreferrer" className="text-fg-subtle transition-colors hover:text-white" aria-label="앱센터 GitHub 방문하기">
-              <Github className="h-8 w-8 sm:h-10 sm:w-10" />
-            </Link>
-            <Link href="mailto:inuappcenter@gmail.com" className="text-fg-subtle hover:text-brand-primary transition-colors" aria-label="앱센터 이메일 보내기">
-              <Mail className="h-8 w-8 sm:h-10 sm:w-10" />
-            </Link>
+            {CONTACTS.map(({ href, label, Icon, external }) => (
+              <Link
+                key={href}
+                href={href}
+                {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+                className="text-surface-muted hover:text-fg-primary transition-colors"
+                aria-label={label}
+              >
+                <Icon className="size-8 sm:size-10" />
+              </Link>
+            ))}
           </div>
         </div>
       </div>
