@@ -30,7 +30,7 @@ export const ScrollToBottomButton = () => {
   return (
     <button
       onClick={scrollToBottom}
-      className="bg-custom-black border-custom-gray-800 fixed bottom-8 left-1/2 z-50 flex h-12 w-12 -translate-x-1/2 transform animate-bounce cursor-pointer items-center justify-center rounded-full border shadow-xl transition-all hover:scale-110 active:scale-95 sm:bottom-10 sm:h-14 sm:w-14"
+      className="bg-surface-card border-line-faint fixed bottom-8 left-1/2 z-50 flex h-12 w-12 -translate-x-1/2 transform animate-bounce cursor-pointer items-center justify-center rounded-full border shadow-xl transition-all hover:scale-110 active:scale-95 sm:bottom-10 sm:h-14 sm:w-14"
       aria-label="맨 아래로 스크롤"
     >
       <MoveDown className="text-brand-primary-cta" />

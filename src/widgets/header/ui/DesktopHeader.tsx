@@ -50,7 +50,7 @@ export function DesktopHeader({ mode }: { mode?: string }) {
         <li>
           <Link
             href={authBtnHref}
-            className="text-custom-black ring-custom-gray-100 flex items-center justify-center gap-2 rounded-[60px] bg-white px-5 py-3 text-xl leading-none whitespace-nowrap shadow-[0_0_10px_0_#FFFAFA] ring-1 transition-all ring-inset hover:bg-gray-100 active:scale-95"
+            className="text-fg-on-brand ring-line-contrast flex items-center justify-center gap-2 rounded-[60px] bg-white px-5 py-3 text-xl leading-none whitespace-nowrap shadow-[0_0_10px_0_#FFFAFA] ring-1 transition-all ring-inset hover:bg-gray-100 active:scale-95"
           >
             {mode && <ChartLine size={24} />}
             {authBtnText}

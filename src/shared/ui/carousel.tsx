@@ -104,7 +104,7 @@ export const Carousel = <T,>({
             <button
               key={index}
               onClick={() => scrollTo(index)}
-              className={cn('h-1 w-1 rounded-full transition-all duration-300 sm:h-3 sm:w-3', activeIndex === index ? 'bg-brand-primary-cta scale-110' : 'bg-custom-gray-700')}
+              className={cn('h-1 w-1 rounded-full transition-all duration-300 sm:h-3 sm:w-3', activeIndex === index ? 'bg-brand-primary-cta scale-110' : 'bg-surface-neutral-strong')}
               aria-label={`슬라이드 ${index + 1}로 이동`}
             />
           ))}

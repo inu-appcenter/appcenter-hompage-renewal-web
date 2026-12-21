@@ -15,10 +15,10 @@ export const ShuffleItem = ({ title, subNumber, smallSubtitle, index }: { title:
         delay: index * 0.1,
         ease: 'easeOut'
       }}
-      className="bg-surface-elevated group border-custom-gray-200 hover:border-brand-primary-cta flex flex-1 cursor-default flex-col items-center gap-1 rounded-sm border py-3 drop-shadow-[0_0_4px_#EDEDED66] transition-colors duration-500 hover:drop-shadow-[0_0_4px_#57ff8566] sm:gap-6 sm:rounded-2xl sm:py-11.75 sm:drop-shadow-[0_0_16px_#EDEDED66] sm:hover:drop-shadow-[0_0_16px_#57ff8566]"
+      className="bg-surface-elevated group border-line-strong hover:border-brand-primary-cta flex flex-1 cursor-default flex-col items-center gap-1 rounded-sm border py-3 drop-shadow-[0_0_4px_#EDEDED66] transition-colors duration-500 hover:drop-shadow-[0_0_4px_#57ff8566] sm:gap-6 sm:rounded-2xl sm:py-11.75 sm:drop-shadow-[0_0_16px_#EDEDED66] sm:hover:drop-shadow-[0_0_16px_#57ff8566]"
     >
-      <span className="text-custom-gray-100 group-hover:text-brand-primary-cta line-clamp-1 text-[0.75rem]/3 duration-500 sm:text-[1.75rem]/7">{title}</span>
-      <span className="text-custom-gray-100 group-hover:text-brand-primary-cta line-clamp-1 flex items-end text-[1.125rem]/4.5 leading-none font-medium duration-500 sm:items-center sm:text-[4.125rem]/16.5">
+      <span className="text-fg-secondary group-hover:text-brand-primary-cta line-clamp-1 text-[0.75rem]/3 duration-500 sm:text-[1.75rem]/7">{title}</span>
+      <span className="text-fg-secondary group-hover:text-brand-primary-cta line-clamp-1 flex items-end text-[1.125rem]/4.5 leading-none font-medium duration-500 sm:items-center sm:text-[4.125rem]/16.5">
         <RandomShuffleNumber value={subNumber} />
         {smallSubtitle && <small className="mb-0.5 ml-0.5 text-[0.5rem]/2 font-medium sm:ml-1 sm:text-[2.5rem]/10">{smallSubtitle}</small>}
       </span>
@@ -41,7 +41,7 @@ export const SectionDetailTitle = ({ title, subtitle, className = '' }: { title:
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: false }}
         transition={{ delay: 0.6, duration: 0.6 }}
-        className="text-custom-gray-400 text-[0.875rem]/3.5 font-medium sm:text-[2.25rem]/9"
+        className="text-fg-muted text-[0.875rem]/3.5 font-medium sm:text-[2.25rem]/9"
       >
         {subtitle}
       </motion.p>
@@ -56,7 +56,7 @@ export const SectionTitle = ({ title, className = '' }: { title: string; classNa
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: false }}
       transition={{ duration: 0.8, ease: 'easeOut' }}
-      className={`text-custom-gray-200 font-product-design text-[2rem]/8 uppercase sm:text-[2.5rem]/10 ${className}`}
+      className={`text-fg-tertiary font-product-design text-[2rem]/8 uppercase sm:text-[2.5rem]/10 ${className}`}
     >
       <span className="text-brand-primary-cta">{title.charAt(0)}</span>
       {title.slice(1)}
