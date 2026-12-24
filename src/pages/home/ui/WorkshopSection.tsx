@@ -10,9 +10,9 @@ import { BLUR_DATA_URL } from 'shared/constants/blur';
 
 export const WorkshopSection = () => {
   return (
-    <section id="workshop" className="mt-10 flex h-[40vh] flex-col justify-center gap-8 sm:h-screen sm:gap-12">
-      <div className="flex w-full items-end justify-between gap-4">
-        <p className="text-fg-caption text-2xl/10 font-semibold">
+    <section id="workshop" className="mt-10 flex h-[40vh] flex-col justify-center gap-8 sm:h-screen sm:gap-14 sm:py-24">
+      <div className="flex w-full items-center justify-between gap-4 sm:px-3">
+        <p className="text-fg-caption text-title-1 font-semibold">
           <span className="sm:hidden">정기 워크샵</span>
           <span className="hidden sm:inline">방학마다 함께 떠나는 정기 워크샵</span>
         </p>
@@ -44,10 +44,10 @@ const WorkshopCarousel = () => {
       autoScroll={true}
       autoScrollOptions={scrollOptions}
       pauseOnIntersection={false}
-      className="gap-3 sm:gap-8"
+      className="gap-3 sm:gap-14"
       trackClassName="gap-4 px-4"
       renderItem={(item) => (
-        <div className="group bg-surface-card relative h-20 w-36 overflow-hidden rounded-sm sm:h-66.75 sm:w-119.5 sm:rounded-xl">
+        <div className="group bg-surface-card relative h-20 w-36 overflow-hidden rounded-sm sm:h-66.75 sm:w-119.5 sm:rounded-[20px]">
           <Image
             draggable={false}
             quality={75}
@@ -61,8 +61,8 @@ const WorkshopCarousel = () => {
           {/* 아래쪽을 어둡게 해서 글자가 잘 보이게 */}
           <div className="from-surface-base/80 absolute inset-0 bg-linear-to-t via-transparent to-transparent" />
           <div className="absolute bottom-0 left-0 flex flex-col gap-0.5 p-2 sm:gap-1 sm:p-6">
-            <span className="text-fg-primary text-body-4 sm:text-title-2 line-clamp-1">{item.title}</span>
-            <span className="text-fg-caption text-caption-3">{item.eventDate}</span>
+            <span className="text-fg-primary text-body-4 sm:text-title-3 line-clamp-1 sm:font-semibold">{item.title}</span>
+            <span className="text-fg-caption text-caption-3 sm:text-body-5">{item.eventDate}</span>
           </div>
         </div>
       )}

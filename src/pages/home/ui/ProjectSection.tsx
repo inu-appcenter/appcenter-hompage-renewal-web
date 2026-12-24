@@ -11,11 +11,11 @@ import { cn } from 'shared/utils/cn';
 
 export const ProjectSection = () => {
   return (
-    <section id="project" className="flex flex-col justify-center gap-8 pt-30 sm:h-screen sm:gap-12">
-      <div className="flex w-full items-end justify-between gap-4">
-        <div className="flex flex-col gap-4">
+    <section id="project" className="flex flex-col justify-center gap-8 pt-30 sm:h-screen sm:gap-14 sm:py-24">
+      <div className="flex w-full items-end justify-between gap-4 sm:px-3">
+        <div className="flex flex-col gap-4 sm:gap-5">
           <SectionTitle title="project" />
-          <p className="text-fg-caption hidden text-2xl/10 font-semibold sm:block">IT Innovation LAB에서 만든 서비스</p>
+          <p className="text-fg-caption text-title-1 hidden font-semibold sm:block">IT Innovation LAB에서 만든 서비스</p>
         </div>
         <ListButton href="/projectlist" />
       </div>
@@ -139,7 +139,7 @@ function ProjectList() {
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         style={{ maskImage: `linear-gradient(to bottom, ${maskTop}, ${maskBottom})` }}
-        className={cn('no-scrollbar relative flex max-h-[min(586px,55vh)] flex-1 flex-col gap-3 overflow-y-auto', isHovered && 'snap-y snap-mandatory')}
+        className={cn('no-scrollbar relative flex max-h-[min(586px,55vh)] flex-1 flex-col gap-3 overflow-y-auto sm:gap-6', isHovered && 'snap-y snap-mandatory')}
       >
         {projects.map((project, index) => (
           <ProjectItem key={project.id} data={project} isActive={index === activeIndex} />
@@ -168,19 +168,19 @@ function ProjectItem({ data, isActive }: { data: Project; isActive: boolean }) {
     <li className="snap-start">
       <Link
         href={`/project/${data.id}`}
-        className={cn('hover:bg-surface-card flex items-center gap-4 rounded-[20px] px-3 py-2 transition-colors sm:gap-6', isActive ? 'bg-surface-card' : 'bg-surface-elevated')}
+        className={cn('hover:bg-surface-card flex items-center gap-4 rounded-[20px] px-3 py-2 transition-colors sm:gap-6 sm:rounded-[2rem] sm:p-3', isActive ? 'bg-surface-card' : 'bg-surface-elevated')}
       >
-        <div className="bg-surface-neutral flex w-14 shrink-0 items-center justify-center self-stretch overflow-hidden rounded-[15px] sm:w-20 sm:rounded-[20px]">
+        <div className="bg-surface-neutral flex w-14 shrink-0 items-center justify-center self-stretch overflow-hidden rounded-[15px] sm:w-21 sm:rounded-[20px]">
           {icon ? <Image src={icon} alt={`${data.title} 아이콘`} width={80} height={80} className="size-full object-cover" /> : <Logo className="size-6" />}
         </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <div className="flex items-center gap-3">
-            <span className="text-fg-primary text-title-2 truncate sm:text-xl/8 sm:font-semibold">{data.title}</span>
-            <Badge tone={data.isActive ? 'brand' : 'neutral'} variant="filled" className="shrink-0 px-2.5 py-0.5 text-[0.75rem]/4.5 font-semibold sm:py-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-1 sm:gap-3">
+          <div className="flex items-center gap-3 sm:gap-2">
+            <span className="text-fg-primary text-title-2 truncate sm:text-title-1 sm:font-semibold">{data.title}</span>
+            <Badge tone={data.isActive ? 'brand' : 'neutral'} variant="filled" className="shrink-0 text-caption-2 px-2.5 py-0.5 font-semibold sm:px-3 sm:py-1.5">
               {data.isActive ? '서비스 이용 가능' : '서비스 종료'}
             </Badge>
           </div>
-          <p className="text-fg-secondary truncate text-lg">{data.subTitle}</p>
+          <p className="text-fg-secondary text-body-3 truncate">{data.subTitle}</p>
         </div>
       </Link>
     </li>

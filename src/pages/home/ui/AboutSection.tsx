@@ -12,7 +12,7 @@ export async function AboutSection() {
   ];
 
   return (
-    <section id="about" className="relative flex h-[45vh] flex-col justify-end gap-8 sm:h-screen sm:justify-center sm:gap-16">
+    <section id="about" className="relative flex h-[45vh] flex-col justify-end gap-8 sm:h-screen sm:justify-center sm:gap-14">
       <div className="flex w-full items-end justify-between gap-4">
         <div className="flex flex-col gap-4">
           <SectionTitle title="about" />

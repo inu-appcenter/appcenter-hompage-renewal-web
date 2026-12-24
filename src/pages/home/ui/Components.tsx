@@ -16,7 +16,7 @@ export const ShuffleItem = ({ title, subNumber, smallSubtitle, index }: { title:
         delay: index * 0.1,
         ease: 'easeOut'
       }}
-      className="bg-surface-elevated group border-line-strong hover:border-brand-primary-cta flex flex-1 cursor-default flex-col items-center gap-1 rounded-sm border py-3 drop-shadow-[0_0_4px_#EDEDED66] transition-colors duration-500 hover:drop-shadow-[0_0_4px_#57ff8566] sm:gap-6 sm:rounded-2xl sm:py-11.75 sm:drop-shadow-[0_0_16px_#EDEDED66] sm:hover:drop-shadow-[0_0_16px_#57ff8566]"
+      className="bg-surface-default group border-line-divider hover:border-brand-primary-cta flex flex-1 cursor-default flex-col items-center gap-1 rounded-sm border py-3 sm:border-2 drop-shadow-[0_0_4px_#EDEDED66] transition-colors duration-500 hover:drop-shadow-[0_0_4px_#57ff8566] sm:gap-6 sm:rounded-[2rem] sm:py-11.75 sm:drop-shadow-[0_0_16px_#EDEDED66] sm:hover:drop-shadow-[0_0_16px_#57ff8566]"
     >
       <span className="text-fg-secondary group-hover:text-brand-primary-cta line-clamp-1 text-[0.75rem]/3 duration-500 sm:text-[1.75rem]/7">{title}</span>
       <span className="text-fg-secondary group-hover:text-brand-primary-cta line-clamp-1 flex items-end text-[1.125rem]/4.5 leading-none font-medium duration-500 sm:items-center sm:text-[4.125rem]/16.5">
@@ -110,7 +110,7 @@ export const ScrollIndicator = () => (
     </div>
 
     <motion.span initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8, ease: 'easeOut' }}>
-      <motion.span className="text-brand-primary-cta text-lg uppercase sm:text-2xl">Scroll</motion.span>
+      <motion.span className="text-brand-primary-cta text-lg uppercase sm:text-body-3">Scroll</motion.span>
     </motion.span>
   </div>
 );

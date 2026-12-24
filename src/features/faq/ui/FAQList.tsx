@@ -57,7 +57,7 @@ export const FAQList = ({ data }: { data: Faq[] }) => {
   const maskBottom = canScrollDown ? 'black calc(100% - 6rem), transparent' : 'black, black';
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4 sm:gap-6">
+    <div className="flex min-h-0 flex-1 flex-col gap-4 sm:gap-10">
       <div role="tablist" aria-label="FAQ 카테고리" className="no-scrollbar flex shrink-0 flex-row overflow-x-auto">
         {PART.map((category) => (
           <Tab key={category} active={selectedCategory === category} onClick={() => handleCategoryChange(category)}>
@@ -86,7 +86,7 @@ export const FAQList = ({ data }: { data: Faq[] }) => {
                   transition: { staggerChildren: 0.08 }
                 }
               }}
-              className="flex flex-col gap-2 sm:gap-3"
+              className="flex flex-col gap-2 sm:gap-4"
             >
               {filteredData.map((item, index) => (
                 <FAQItem key={index} data={item} isOpen={openId === index} onToggle={() => setOpenId(openId === index ? null : index)} />
@@ -120,7 +120,7 @@ const FAQItem = ({ data, isOpen, onToggle }: FAQItemProps) => {
         hidden: { opacity: 0, y: 20 },
         show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } }
       }}
-      className="bg-surface-elevated group flex flex-col overflow-hidden rounded-2xl"
+      className="bg-surface-elevated group flex flex-col overflow-hidden rounded-2xl sm:rounded-[20px]"
     >
       <button
         type="button"
@@ -128,13 +128,13 @@ const FAQItem = ({ data, isOpen, onToggle }: FAQItemProps) => {
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={contentId}
-        className="text-fg-tertiary group-hover:text-brand-primary-light flex w-full cursor-pointer flex-row items-center justify-between gap-2 px-5 py-4 text-left transition-colors"
+        className="text-fg-tertiary group-hover:text-brand-primary-light flex w-full cursor-pointer flex-row items-center justify-between gap-2 px-5 py-4 text-left sm:gap-1 sm:px-3 sm:py-2 transition-colors"
       >
-        <span className="text-body-4">
-          <span className="font-bold">Q.</span> {data.question}
+        <span className="text-body-4 sm:text-body-2 sm:font-medium">
+          <span className="sm:text-title-2 font-bold">Q.</span> {data.question}
         </span>
-        <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.3 }}>
-          <ChevronDown className="size-5 shrink-0" aria-hidden="true" />
+        <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.3 }} className="flex shrink-0 items-center justify-center sm:size-10">
+          <ChevronDown className="size-5 shrink-0 sm:size-6" aria-hidden="true" />
         </motion.div>
       </button>
 
