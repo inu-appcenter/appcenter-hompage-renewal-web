@@ -3,6 +3,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, useSpring, useMotionValue, useTransform } from 'motion/react';
 
 export const BackgroundAnimation = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isEnding, setIsEnding] = useState(false);
 
@@ -13,13 +14,27 @@ export const BackgroundAnimation = () => {
   const smoothY = useSpring(mouseY, { damping: 20, stiffness: 150 });
 
   useEffect(() => {
+    const pointer = { x: 0, y: 0 };
+
+    // 배경이 페이지와 함께 스크롤되므로 화면 좌표를 배경 기준 좌표로 바꾼다
+    const updateSpotlight = () => {
+      const rect = containerRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      mouseX.set(pointer.x - rect.left);
+      mouseY.set(pointer.y - rect.top);
+    };
     const handleMouseMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      updateSpotlight();
     };
 
     window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    window.addEventListener('scroll', updateSpotlight, { passive: true });
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('scroll', updateSpotlight);
+    };
   }, [mouseX, mouseY]);
 
   const handleTimeUpdate = useCallback(() => {
@@ -32,7 +47,7 @@ export const BackgroundAnimation = () => {
   const maskImage = useTransform([smoothX, smoothY], ([x, y]) => `radial-gradient(circle 450px at ${x}px ${y}px, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 30%, rgba(0,0,0,0) 100%)`);
 
   return (
-    <div className="pointer-events-none absolute top-0 left-1/2 -z-10 h-screen w-screen -translate-x-1/2 overflow-hidden bg-black">
+    <div ref={containerRef} className="pointer-events-none absolute top-0 left-1/2 -z-10 h-screen w-screen -translate-x-1/2 overflow-hidden bg-black">
       <div
         className="absolute inset-0 hidden bg-cover bg-center opacity-10 sm:block"
         style={{
@@ -57,7 +72,8 @@ export const BackgroundAnimation = () => {
       </video>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: isEnding ? 1 : 0 }} className="pointer-events-none absolute inset-0 bg-black" />
 
-      <div className="to-surface-base absolute inset-0 bg-linear-to-b from-transparent via-transparent" />
+      {/* 스포트라이트(z-10)까지 덮어야 다음 섹션과의 경계가 보이지 않는다 */}
+      <div className="via-surface-base/50 to-surface-base absolute inset-0 z-20 bg-linear-to-b from-transparent via-80% to-96%" />
     </div>
   );
 };
