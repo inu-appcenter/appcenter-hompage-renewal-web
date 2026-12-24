@@ -11,7 +11,7 @@ import { BLUR_DATA_URL } from 'shared/constants/blur';
 
 export const ActivitiesSection = () => {
   return (
-    <section id="activity" className="flex flex-col justify-center gap-8 pt-30 sm:h-screen sm:gap-14 sm:py-24">
+    <section id="activity" className="flex flex-col justify-center gap-8 pt-30 sm:min-h-screen sm:gap-14 sm:pt-44 sm:pb-24">
       <SectionTitle title="activity" className="sm:px-3" />
       <div className="flex w-full items-center justify-between gap-4 sm:px-3">
         <p className="text-fg-caption text-title-1 font-semibold">

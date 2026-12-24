@@ -11,7 +11,7 @@ import { cn } from 'shared/utils/cn';
 
 export const ProjectSection = () => {
   return (
-    <section id="project" className="flex flex-col justify-center gap-8 pt-30 sm:h-screen sm:gap-14 sm:py-24">
+    <section id="project" className="flex flex-col justify-center gap-8 pt-30 sm:min-h-screen sm:gap-14 sm:pt-44 sm:pb-24">
       <div className="flex w-full items-end justify-between gap-4 sm:px-3">
         <div className="flex flex-col gap-4 sm:gap-5">
           <SectionTitle title="project" />

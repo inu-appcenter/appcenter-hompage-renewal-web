@@ -35,7 +35,7 @@ export function DesktopHeader({ mode }: { mode?: string }) {
           return (
             <li key={item.name}>
               <Link
-                scroll={false}
+                scroll={itemId === undefined}
                 href={item.href}
                 onClick={(e) => handleScroll(e, item.href)}
                 className={`hover:text-brand-primary-light transition-colors ${isActive ? 'text-brand-primary-cta' : 'text-fg-primary'}`}

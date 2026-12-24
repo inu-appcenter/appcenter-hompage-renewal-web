@@ -10,7 +10,7 @@ import { BLUR_DATA_URL } from 'shared/constants/blur';
 
 export const WorkshopSection = () => {
   return (
-    <section id="workshop" className="mt-10 flex h-[40vh] flex-col justify-center gap-8 sm:h-screen sm:gap-14 sm:py-24">
+    <section id="workshop" className="mt-10 flex h-[40vh] sm:mt-0 sm:h-auto flex-col justify-center gap-8 sm:min-h-screen sm:gap-14 sm:pt-44 sm:pb-24">
       <div className="flex w-full items-center justify-between gap-4 sm:px-3">
         <p className="text-fg-caption text-title-1 font-semibold">
           <span className="sm:hidden">정기 워크샵</span>

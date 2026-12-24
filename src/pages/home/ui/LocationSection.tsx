@@ -11,7 +11,7 @@ export const LocationSection = () => {
   });
 
   return (
-    <section id="location" className="flex flex-col gap-8 pt-35 pb-30 sm:h-screen sm:gap-14 sm:py-24">
+    <section id="location" className="flex flex-col gap-8 pt-35 pb-30 sm:h-screen sm:min-h-180 sm:gap-14 sm:pt-44 sm:pb-24">
       <div className="flex flex-col gap-4 sm:px-3">
         <SectionTitle title="Location" />
         <p className="text-fg-caption text-title-1 font-semibold">찾아오는 길</p>
