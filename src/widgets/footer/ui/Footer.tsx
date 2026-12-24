@@ -14,7 +14,7 @@ const CONTACTS = [
 // Figma Footer(4059:55)
 export const Footer = () => {
   return (
-    <footer className="relative w-full px-6 py-10 sm:px-[max(2.5rem,calc((100%-90rem)/2))] sm:py-20">
+    <footer className="relative w-full px-6 py-10 sm:px-[max(7.5rem,calc((100%-90rem)/2))] sm:py-20">
       <div className="flex flex-col items-center justify-between gap-6 sm:flex-row sm:items-center sm:gap-10">
         <div className="flex flex-col items-center gap-4 sm:items-start sm:gap-10">
           <div className="flex items-end gap-3 sm:gap-5">

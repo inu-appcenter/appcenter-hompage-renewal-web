@@ -1,8 +1,9 @@
 'use client';
 import { motion } from 'motion/react';
-import Link from 'next/link';
-import { Menu } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { RandomShuffleNumber } from '../animation/RandomShuffleNumber';
+import { Button } from 'shared/ui/button';
+import { cn } from 'shared/utils/cn';
 
 export const ShuffleItem = ({ title, subNumber, smallSubtitle, index }: { title: string; subNumber: number; smallSubtitle?: string; index: number }) => {
   return (
@@ -41,7 +42,7 @@ export const SectionDetailTitle = ({ title, subtitle, className = '' }: { title:
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: false }}
         transition={{ delay: 0.6, duration: 0.6 }}
-        className="text-fg-muted text-[0.875rem]/3.5 font-medium sm:text-[2.25rem]/9"
+        className="text-fg-muted text-brand-section font-medium"
       >
         {subtitle}
       </motion.p>
@@ -66,14 +67,17 @@ export const SectionTitle = ({ title, className = '' }: { title: string; classNa
 
 export const ListButton = ({ href, text, className }: { href: string; text?: string; className?: string }) => {
   return (
-    <Link
+    <Button
       href={href}
       prefetch={true}
-      className={`text-brand-primary-cta border-brand-primary-cta bg-surface-elevated flex h-fit cursor-pointer items-center gap-1.5 rounded-4xl border px-3 py-1.5 text-[0.875rem]/3.5 shadow-[0px_0px_8px_0px_#57FF8566] sm:px-4 sm:py-2 sm:text-lg sm:shadow-[0px_0px_12px_0px_#57FF8566] ${className}`}
+      color="primary"
+      variant="ghost"
+      size="large"
+      trailingIcon={<ChevronRight className="size-5 sm:size-6" strokeWidth={2} />}
+      className={cn('text-body-4 sm:text-body-1 py-2 pr-2 pl-4 sm:py-3 sm:pr-3 sm:pl-6', className)}
     >
-      <Menu strokeWidth={1.25} className="h-6 w-6 p-0.5" />
-      <span>{text || '목록으로'}</span>
-    </Link>
+      {text || '전체 보기'}
+    </Button>
   );
 };
 

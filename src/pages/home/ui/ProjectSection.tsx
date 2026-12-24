@@ -1,40 +1,188 @@
 'use client';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
 import { ListButton, SectionTitle } from './Components';
-import { ProjectCard } from 'features/project';
-import { useProject } from 'entities/project';
+import { Project, useProject } from 'entities/project';
 import { AsyncBoundary } from 'shared/error/AsyncBoundary';
-import { Carousel } from 'shared/ui/carousel';
+import { Badge } from 'shared/ui/badge';
+import { Logo } from 'shared/icon/Logo';
+import { cn } from 'shared/utils/cn';
 
 export const ProjectSection = () => {
   return (
-    <section id="project" className="flex flex-col justify-center gap-4 pt-30 sm:h-screen">
-      <div className="flex justify-between">
-        <SectionTitle title="project" />
+    <section id="project" className="flex flex-col justify-center gap-8 pt-30 sm:h-screen sm:gap-12">
+      <div className="flex w-full items-end justify-between gap-4">
+        <div className="flex flex-col gap-4">
+          <SectionTitle title="project" />
+          <p className="text-fg-caption hidden text-2xl/10 font-semibold sm:block">IT Innovation LAB에서 만든 서비스</p>
+        </div>
         <ListButton href="/projectlist" />
       </div>
       <AsyncBoundary>
-        <ProjectCarousel />
+        <ProjectList />
       </AsyncBoundary>
     </section>
   );
 };
 
-function ProjectCarousel() {
+const AUTO_SCROLL_SPEED = 0.4;
+
+function ProjectList() {
   const { data } = useProject();
-  const sortedProjects = useMemo(() => [...(data ?? [])].sort((a, b) => new Date(b.createdDate).getTime() - new Date(a.createdDate).getTime()), [data]);
+  const projects = useMemo(() => [...(data ?? [])].sort((a, b) => new Date(b.createdDate).getTime() - new Date(a.createdDate).getTime()), [data]);
+
+  const listRef = useRef<HTMLUListElement>(null);
+  const [progress, setProgress] = useState(0); // 0(맨 위) ~ 1(맨 아래)
+  const [canScrollUp, setCanScrollUp] = useState(false);
+  const [canScrollDown, setCanScrollDown] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const isHoveredRef = useRef(false);
+  const pausedUntilRef = useRef(0); // 이 시각까지 자동 흐름 멈춤
+  const positionRef = useRef(0); // 자동 흐름 위치 (소수점까지 누적)
+  const needsSyncRef = useRef(false); // 사용자가 움직였으면 다음 흐름 때 현재 위치부터
+  const pauseRequestedRef = useRef(false); // 사용자가 움직였다는 표시
+  const activeIndex = Math.round(progress * Math.max(projects.length - 1, 0));
+
+  const handleScroll = () => {
+    const list = listRef.current;
+    if (!list || projects.length === 0) return;
+    const maxScroll = list.scrollHeight - list.clientHeight;
+    setProgress(maxScroll > 0 ? list.scrollTop / maxScroll : 0);
+    setCanScrollUp(list.scrollTop > 0);
+    setCanScrollDown(list.scrollTop < maxScroll - 1);
+  };
+
+  useEffect(() => {
+    handleScroll();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [projects]);
+
+  const pauseAutoScroll = () => {
+    pauseRequestedRef.current = true;
+    needsSyncRef.current = true;
+  };
+
+  // 자동 흐름
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let frame: number;
+    const tick = (now: number) => {
+      if (pauseRequestedRef.current) {
+        pausedUntilRef.current = now + 3000;
+        pauseRequestedRef.current = false;
+      }
+      const list = listRef.current;
+      if (list && !isHoveredRef.current && now > pausedUntilRef.current) {
+        if (needsSyncRef.current) {
+          positionRef.current = list.scrollTop;
+          needsSyncRef.current = false;
+        }
+        const maxScroll = list.scrollHeight - list.clientHeight;
+        if (maxScroll > 0) {
+          if (positionRef.current >= maxScroll) {
+            // 맨 아래에 닿으면 잠깐 쉬었다가 맨 위로
+            positionRef.current = 0;
+            list.scrollTo({ top: 0, behavior: 'smooth' });
+            pausedUntilRef.current = now + 1500;
+          } else {
+            positionRef.current += AUTO_SCROLL_SPEED;
+            list.scrollTop = positionRef.current;
+          }
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [projects]);
+
+  const handleMouseEnter = () => {
+    isHoveredRef.current = true;
+    setIsHovered(true);
+  };
+
+  const handleMouseLeave = () => {
+    isHoveredRef.current = false;
+    setIsHovered(false);
+    needsSyncRef.current = true;
+  };
+
+  const handleWheel = (e: React.WheelEvent<HTMLUListElement>) => {
+    pauseAutoScroll();
+    const list = listRef.current;
+    if (!list) return;
+    const atTop = list.scrollTop <= 0;
+    const atBottom = list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
+    if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)) e.stopPropagation();
+  };
+
+  const scrollToIndex = (index: number) => {
+    pauseAutoScroll();
+    const item = listRef.current?.children[index] as HTMLElement | undefined;
+    listRef.current?.scrollTo({ top: item?.offsetTop ?? 0, behavior: 'smooth' });
+  };
+
+  // 위에 가려진 항목이 있으면 위쪽 3rem, 아래로 더 있으면 아래쪽 6rem을 흐리게
+  const maskTop = canScrollUp ? 'transparent, black 3rem' : 'black, black';
+  const maskBottom = canScrollDown ? 'black calc(100% - 6rem), transparent' : 'black, black';
 
   return (
-    <Carousel
-      data={sortedProjects}
-      options={{ loop: true, align: 'center', containScroll: 'trimSnaps', dragFree: true }}
-      autoPlay={true}
-      autoPlayOptions={{ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: true }}
-      className="space-y-4 py-4"
-      trackClassName="gap-4 p-4"
-      slideClassName="flex-[0_0_60%] sm:flex-[0_0_25%]"
-      renderItem={(project, _, isActive) => <ProjectCard data={project} isActive={isActive} />}
-      overflow={false}
-    />
+    <div className="flex gap-6">
+      <ul
+        ref={listRef}
+        onScroll={handleScroll}
+        onWheel={handleWheel}
+        onTouchStart={pauseAutoScroll}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        style={{ maskImage: `linear-gradient(to bottom, ${maskTop}, ${maskBottom})` }}
+        className={cn('no-scrollbar relative flex max-h-[min(586px,55vh)] flex-1 flex-col gap-3 overflow-y-auto', isHovered && 'snap-y snap-mandatory')}
+      >
+        {projects.map((project, index) => (
+          <ProjectItem key={project.id} data={project} isActive={index === activeIndex} />
+        ))}
+      </ul>
+
+      <div className="hidden flex-col justify-center gap-3 sm:flex">
+        {projects.map((project, index) => (
+          <button
+            key={project.id}
+            type="button"
+            aria-label={`${index + 1}번째 프로젝트로 이동`}
+            onClick={() => scrollToIndex(index)}
+            className={cn('size-2 rounded-full transition-colors', index === activeIndex ? 'bg-brand-primary-cta' : 'bg-surface-neutral-strong')}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ProjectItem({ data, isActive }: { data: Project; isActive: boolean }) {
+  const icon = data.images ? Object.values(data.images)[0] : null;
+
+  return (
+    <li className="snap-start">
+      <Link
+        href={`/project/${data.id}`}
+        className={cn('hover:bg-surface-card flex items-center gap-4 rounded-[20px] px-3 py-2 transition-colors sm:gap-6', isActive ? 'bg-surface-card' : 'bg-surface-elevated')}
+      >
+        <div className="bg-surface-neutral flex w-14 shrink-0 items-center justify-center self-stretch overflow-hidden rounded-[15px] sm:w-20 sm:rounded-[20px]">
+          {icon ? <Image src={icon} alt={`${data.title} 아이콘`} width={80} height={80} className="size-full object-cover" /> : <Logo className="size-6" />}
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <div className="flex items-center gap-3">
+            <span className="text-fg-primary text-title-2 truncate sm:text-xl/8 sm:font-semibold">{data.title}</span>
+            <Badge tone={data.isActive ? 'brand' : 'neutral'} variant="filled" className="shrink-0 px-2.5 py-0.5 text-[0.75rem]/4.5 font-semibold sm:py-1">
+              {data.isActive ? '서비스 이용 가능' : '서비스 종료'}
+            </Badge>
+          </div>
+          <p className="text-fg-secondary truncate text-lg">{data.subTitle}</p>
+        </div>
+      </Link>
+    </li>
   );
 }

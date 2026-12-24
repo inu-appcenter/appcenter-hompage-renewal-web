@@ -1,8 +1,7 @@
 'use client';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ListButton, SectionDetailTitle, SectionTitle } from './Components';
-import { MoveRight } from 'lucide-react';
+import { ListButton, SectionTitle } from './Components';
 import { useActivities } from 'entities/activity';
 import { AsyncBoundary } from 'shared/error/AsyncBoundary';
 import { Carousel } from 'shared/ui/carousel';
@@ -12,10 +11,13 @@ import { BLUR_DATA_URL } from 'shared/constants/blur';
 
 export const ActivitiesSection = () => {
   return (
-    <section id="activity" className="flex flex-col justify-center pt-30 sm:h-screen sm:gap-8">
-      <SectionTitle title="activity" className="mb-16 sm:mb-0" />
-      <div className="flex w-full justify-between">
-        <SectionDetailTitle title="활동" subtitle="Activities" />
+    <section id="activity" className="flex flex-col justify-center gap-8 pt-30 sm:h-screen sm:gap-12">
+      <SectionTitle title="activity" />
+      <div className="flex w-full items-end justify-between gap-4">
+        <p className="text-fg-caption text-2xl/10 font-semibold">
+          <span className="sm:hidden">활동</span>
+          <span className="hidden sm:inline">OT·세미나·해커톤 등 정기 활동</span>
+        </p>
         <ListButton href="/activitylist" />
       </div>
       <AsyncBoundary>
@@ -44,16 +46,25 @@ const ActivitiesCarousel = () => {
       autoScroll={true}
       autoScrollOptions={scrollOptions}
       pauseOnIntersection={false}
-      className="gap-3 sm:gap-11.5"
+      className="gap-3 sm:gap-8"
       trackClassName="gap-4 px-4"
       renderItem={(item) => (
-        <div className="group relative h-20 w-36 cursor-pointer overflow-hidden rounded-sm bg-gray-900 sm:h-66.75 sm:w-119.5 sm:rounded-xl">
-          <Image draggable={false} quality={75} src={item.thumbnail} alt={item.title} fill className="object-cover" placeholder="blur" blurDataURL={BLUR_DATA_URL} />
+        <div className="group bg-surface-card relative h-20 w-36 overflow-hidden rounded-sm sm:h-66.75 sm:w-119.5 sm:rounded-xl">
+          <Image
+            draggable={false}
+            quality={75}
+            src={item.thumbnail}
+            alt={item.title}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            placeholder="blur"
+            blurDataURL={BLUR_DATA_URL}
+          />
           <Link draggable={false} href={`/activity/${item.id}`} className="absolute inset-0 z-10">
-            <div className="bg-surface-default/80 absolute inset-0 flex flex-col items-start justify-end gap-0.5 p-2 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:gap-2 sm:p-7">
-              <span className="text-fg-tertiary text-[1rem]/4 font-medium sm:text-[1.75rem]/7">{item.title}</span>
-              <span className="text-fg-subtle ml-1 text-[0.75rem]/3 sm:text-[1rem]/4">{item.createdDate.slice(0, 10)}</span>
-              <MoveRight className="text-fg-subtle animate-wiggle-right absolute right-3 bottom-0 w-2 origin-right scale-x-[1.5] sm:right-6 sm:bottom-6 sm:w-10" />
+            <div className="from-surface-base/80 absolute inset-0 bg-linear-to-t via-transparent to-transparent" />
+            <div className="absolute bottom-0 left-0 flex flex-col gap-0.5 p-2 sm:gap-1 sm:p-6">
+              <span className="text-fg-primary text-body-4 sm:text-title-2 line-clamp-1">{item.title}</span>
+              <span className="text-fg-caption text-caption-3">{item.createdDate.slice(0, 10)}</span>
             </div>
           </Link>
         </div>
