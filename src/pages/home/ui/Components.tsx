@@ -57,7 +57,7 @@ export const SectionTitle = ({ title, className = '' }: { title: string; classNa
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: false }}
       transition={{ duration: 0.8, ease: 'easeOut' }}
-      className={`text-fg-tertiary font-product-design text-[2rem]/8 uppercase sm:text-[2.5rem]/10 ${className}`}
+      className={`text-fg-secondary font-product-design text-[2rem]/8 uppercase sm:text-[2.5rem]/10 ${className}`}
     >
       <span className="text-brand-primary-cta">{title.charAt(0)}</span>
       {title.slice(1)}

@@ -38,24 +38,34 @@ export const LocationSection = () => {
           )}
         </div>
 
-        <dl className="flex flex-col gap-8 sm:grid sm:shrink-0 sm:grid-cols-[auto_auto] sm:gap-x-10 sm:gap-y-16">
+        <dl className="flex flex-col gap-8 sm:grid sm:shrink-0 sm:grid-cols-[auto_auto] sm:gap-x-6 sm:gap-y-14">
           <div className="flex flex-col gap-2 sm:contents">
-            <dt className="text-brand-primary-cta border-brand-primary-cta text-body-1 h-fit font-semibold sm:self-start sm:border-r-2 sm:pr-4">주소</dt>
+            <dt className="text-brand-primary-cta text-body-1 h-fit font-semibold whitespace-nowrap sm:flex sm:w-25 sm:justify-between sm:self-start">
+              주소
+              <span aria-hidden className="hidden sm:inline">
+                |
+              </span>
+            </dt>
             <dd className="text-fg-primary text-body-3 sm:whitespace-nowrap">인천광역시 아카데미로119 4호관 정보전산원(BM컨텐츠관) 107호</dd>
           </div>
 
           <div className="flex flex-col gap-2 sm:contents">
-            <dt className="text-brand-primary-cta border-brand-primary-cta text-body-1 h-fit font-semibold sm:self-start sm:border-r-2 sm:pr-4">오시는 길</dt>
+            <dt className="text-brand-primary-cta text-body-1 h-fit font-semibold whitespace-nowrap sm:flex sm:w-25 sm:justify-between sm:self-start">
+              오시는 길
+              <span aria-hidden className="hidden sm:inline">
+                |
+              </span>
+            </dt>
             <dd>
               <ul className="text-fg-primary text-body-3 flex flex-col gap-2 sm:whitespace-nowrap">
-                <li>
+                <li className="flex items-center gap-2">
                   지하철 <span className="rounded-lg bg-sky-600 px-1.5 text-white">인천1</span> 인천대입구역 하차 후
                 </li>
                 <li>• 도보로 약 10분 소요</li>
-                <li>
+                <li className="flex items-center gap-2">
                   • <span className="rounded-lg bg-blue-700 px-1.5 text-white">간선</span> 8, 16, 58 인천대정문 하차
                 </li>
-                <li>
+                <li className="flex items-center gap-2">
                   • <span className="rounded-lg bg-green-700 px-1.5 text-white">지선</span> 41, 46 인천대학교송도캠퍼스 하차
                 </li>
               </ul>
