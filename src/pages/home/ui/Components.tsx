@@ -16,12 +16,12 @@ export const ShuffleItem = ({ title, subNumber, smallSubtitle, index }: { title:
         delay: index * 0.1,
         ease: 'easeOut'
       }}
-      className="bg-surface-default group border-line-divider hover:border-brand-primary-cta flex flex-1 cursor-default flex-col items-center gap-1 rounded-sm border py-3 sm:border-2 drop-shadow-[0_0_4px_#EDEDED66] transition-colors duration-500 hover:drop-shadow-[0_0_4px_#57ff8566] sm:gap-6 sm:rounded-[2rem] sm:py-11.75 sm:drop-shadow-[0_0_16px_#EDEDED66] sm:hover:drop-shadow-[0_0_16px_#57ff8566]"
+      className="bg-surface-default group border-line-divider hover:border-brand-primary-cta flex flex-1 cursor-default flex-col items-center gap-2 rounded-[20px] border-2 px-2 py-5 drop-shadow-[0_0_4px_#EDEDED66] transition-colors duration-500 hover:drop-shadow-[0_0_4px_#57ff8566] sm:gap-6 sm:rounded-[2rem] sm:px-0 sm:py-11.75 sm:drop-shadow-[0_0_16px_#EDEDED66] sm:hover:drop-shadow-[0_0_16px_#57ff8566]"
     >
-      <span className="text-fg-secondary group-hover:text-brand-primary-cta line-clamp-1 text-[0.75rem]/3 duration-500 sm:text-[1.75rem]/7">{title}</span>
-      <span className="text-fg-secondary group-hover:text-brand-primary-cta line-clamp-1 flex items-end text-[1.125rem]/4.5 leading-none font-medium duration-500 sm:items-center sm:text-[4.125rem]/16.5">
+      <span className="text-fg-secondary group-hover:text-brand-primary-cta text-body-1 whitespace-nowrap duration-500 sm:text-[1.75rem]/7 sm:font-normal">{title}</span>
+      <span className="text-fg-secondary group-hover:text-brand-primary-cta flex items-center text-[2rem]/10.5 font-bold whitespace-nowrap duration-500 sm:text-[4.125rem]/16.5 sm:font-medium">
         <RandomShuffleNumber value={subNumber} />
-        {smallSubtitle && <small className="mb-0.5 ml-0.5 text-[0.5rem]/2 font-medium sm:ml-1 sm:text-[2.5rem]/10">{smallSubtitle}</small>}
+        {smallSubtitle && <small className="ml-1 text-base font-semibold sm:text-[2.5rem]/10 sm:font-medium">{smallSubtitle}</small>}
       </span>
     </motion.li>
   );
@@ -57,13 +57,17 @@ export const SectionTitle = ({ title, className = '' }: { title: string; classNa
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: false }}
       transition={{ duration: 0.8, ease: 'easeOut' }}
-      className={`text-fg-secondary font-product-design text-[2rem]/8 uppercase sm:text-[2.5rem]/10 ${className}`}
+      className={`text-fg-secondary font-product-design text-[1.5rem]/6 uppercase sm:text-[2.5rem]/10 ${className}`}
     >
       <span className="text-brand-primary-cta">{title.charAt(0)}</span>
       {title.slice(1)}
     </motion.h2>
   );
 };
+
+export const SectionSubtitle = ({ children, className }: { children: React.ReactNode; className?: string }) => (
+  <p className={cn('text-fg-caption text-title-2 sm:text-title-1 sm:font-semibold', className)}>{children}</p>
+);
 
 export const ListButton = ({ href, text, className }: { href: string; text?: string; className?: string }) => {
   return (
@@ -73,8 +77,8 @@ export const ListButton = ({ href, text, className }: { href: string; text?: str
       color="primary"
       variant="ghost"
       size="large"
-      trailingIcon={<ChevronRight className="size-5 sm:size-6" strokeWidth={2} />}
-      className={cn('text-body-4 sm:text-body-1 py-2 pr-2 pl-4 sm:py-3 sm:pr-3 sm:pl-6', className)}
+      trailingIcon={<ChevronRight className="size-6" strokeWidth={2} />}
+      className={cn('text-caption-2 sm:text-body-1 shrink-0 gap-0 py-2 pr-1 pl-4 sm:gap-2 sm:py-3 sm:pr-3 sm:pl-6', className)}
     >
       {text || '전체 보기'}
     </Button>
@@ -110,7 +114,7 @@ export const ScrollIndicator = () => (
     </div>
 
     <motion.span initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8, ease: 'easeOut' }}>
-      <motion.span className="text-brand-primary-cta text-lg uppercase sm:text-body-3">Scroll</motion.span>
+      <motion.span className="text-brand-primary-cta text-body-3 uppercase">Scroll</motion.span>
     </motion.span>
   </div>
 );

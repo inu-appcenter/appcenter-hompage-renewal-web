@@ -7,6 +7,7 @@ import { Faq } from 'entities/faq';
 import { PART } from 'shared/constants/part';
 import { Part } from 'shared/types/part';
 import { Tab } from 'shared/ui/tab';
+import { cn } from 'shared/utils/cn';
 
 export const FAQList = ({ data }: { data: Faq[] }) => {
   const [selectedCategory, setSelectedCategory] = useState<Part>('Common');
@@ -20,10 +21,10 @@ export const FAQList = ({ data }: { data: Faq[] }) => {
   };
 
   return (
-    <div className="flex flex-col gap-4 sm:gap-10">
-      <div role="tablist" aria-label="FAQ 카테고리" className="no-scrollbar flex shrink-0 flex-row overflow-x-auto">
+    <div className="flex flex-col gap-6 sm:gap-10">
+      <div role="tablist" aria-label="FAQ 카테고리" className="no-scrollbar flex shrink-0 flex-row gap-1 overflow-x-auto sm:gap-5">
         {PART.map((category) => (
-          <Tab key={category} active={selectedCategory === category} onClick={() => handleCategoryChange(category)}>
+          <Tab key={category} active={selectedCategory === category} onClick={() => handleCategoryChange(category)} className="px-3 sm:px-4">
             {category}
           </Tab>
         ))}
@@ -75,7 +76,7 @@ const FAQItem = ({ data, isOpen, onToggle }: FAQItemProps) => {
         hidden: { opacity: 0, y: 20 },
         show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } }
       }}
-      className="bg-surface-elevated group flex flex-col overflow-hidden rounded-2xl sm:rounded-[20px]"
+      className="bg-surface-elevated group flex flex-col overflow-hidden rounded-[20px]"
     >
       <button
         type="button"
@@ -83,13 +84,16 @@ const FAQItem = ({ data, isOpen, onToggle }: FAQItemProps) => {
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={contentId}
-        className="text-fg-tertiary group-hover:text-brand-primary-light flex w-full cursor-pointer flex-row items-center justify-between gap-2 px-5 py-4 text-left transition-colors sm:gap-1 sm:px-3 sm:py-2"
+        className={cn(
+          'flex w-full cursor-pointer flex-row items-center justify-between gap-1 px-3 py-2 text-left transition-colors',
+          isOpen ? 'text-brand-primary-cta' : 'text-fg-tertiary group-hover:text-brand-primary-light'
+        )}
       >
-        <span className="text-body-4 sm:text-body-2 sm:font-medium">
-          <span className="sm:text-title-2 font-bold">Q.</span> {data.question}
+        <span className="text-body-4 sm:text-body-2 flex items-center gap-1 break-keep sm:font-medium">
+          <span className="text-title-2">Q.</span> {data.question}
         </span>
-        <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.3 }} className="flex shrink-0 items-center justify-center sm:size-10">
-          <ChevronDown className="size-5 shrink-0 sm:size-6" aria-hidden="true" />
+        <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.3 }} className="flex size-10 shrink-0 items-center justify-center">
+          <ChevronDown className="size-6 shrink-0" aria-hidden="true" />
         </motion.div>
       </button>
 

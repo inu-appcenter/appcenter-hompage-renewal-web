@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ListButton, SectionTitle } from './Components';
+import { ListButton, SectionSubtitle, SectionTitle } from './Components';
 import { Project, useProject } from 'entities/project';
 import { AsyncBoundary } from 'shared/error/AsyncBoundary';
 import { Badge } from 'shared/ui/badge';
@@ -11,13 +11,12 @@ import { cn } from 'shared/utils/cn';
 
 export const ProjectSection = () => {
   return (
-    <section id="project" className="flex flex-col justify-center gap-8 pt-30 sm:min-h-screen sm:gap-14 sm:pt-44 sm:pb-24">
-      <div className="flex w-full items-end justify-between gap-4 sm:px-3">
-        <div className="flex flex-col gap-4 sm:gap-5">
-          <SectionTitle title="project" />
-          <p className="text-fg-caption text-title-1 hidden font-semibold sm:block">IT Innovation LAB에서 만든 서비스</p>
-        </div>
-        <ListButton href="/projectlist" />
+    <section id="project" className="sm:short:gap-8 sm:short:pt-38 sm:short:pb-10 flex flex-col justify-center gap-6 py-20 sm:min-h-screen sm:gap-14 sm:pt-44 sm:pb-24">
+      {/* 버튼 위치: 모바일은 제목 줄, 데스크톱은 부제 줄 */}
+      <div className="grid w-full grid-cols-[1fr_auto] items-center gap-x-4 gap-y-6 sm:gap-y-5 sm:px-3">
+        <SectionTitle title="project" className="sm:col-span-2" />
+        <ListButton href="/projectlist" className="sm:order-1" />
+        <SectionSubtitle className="col-span-2 sm:col-span-1">IT Innovation LAB에서 만든 서비스</SectionSubtitle>
       </div>
       <AsyncBoundary>
         <ProjectList />
@@ -130,7 +129,8 @@ function ProjectList() {
   const maskBottom = canScrollDown ? 'black calc(100% - 6rem), transparent' : 'black, black';
 
   return (
-    <div className="flex gap-6">
+    // 데스크톱은 화면 높이에 맞춰 아이콘과 간격을 줄여 항상 5개가 보이게 한다 (1080px 높이에서 시안 값 84px·24px)
+    <div className="relative flex gap-2 [--gap:clamp(0.75rem,3.2vh-10.5px,1.5rem)] [--icon:clamp(3.5rem,8vh-2px,5.25rem)]">
       <ul
         ref={listRef}
         onScroll={handleScroll}
@@ -139,21 +139,25 @@ function ProjectList() {
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         style={{ maskImage: `linear-gradient(to bottom, ${maskTop}, ${maskBottom})` }}
-        className={cn('no-scrollbar relative flex max-h-[min(586px,55vh)] flex-1 flex-col gap-3 overflow-y-auto sm:gap-6', isHovered && 'snap-y snap-mandatory')}
+        className={cn(
+          'no-scrollbar relative flex max-h-112 min-w-0 flex-1 flex-col gap-3 overflow-y-auto sm:max-h-[calc((var(--icon)+1.5rem)*5+var(--gap)*4)] sm:gap-(--gap)',
+          isHovered && 'snap-y snap-mandatory'
+        )}
       >
         {projects.map((project, index) => (
           <ProjectItem key={project.id} data={project} isActive={index === activeIndex} />
         ))}
       </ul>
 
-      <div className="hidden flex-col justify-center gap-3 sm:flex">
+      {/* 데스크톱은 목록 바깥 오른쪽 여백에 둔다 */}
+      <div className="flex flex-col justify-center gap-2 sm:absolute sm:inset-y-0 sm:left-full sm:ml-6 sm:gap-5">
         {projects.map((project, index) => (
           <button
             key={project.id}
             type="button"
             aria-label={`${index + 1}번째 프로젝트로 이동`}
             onClick={() => scrollToIndex(index)}
-            className={cn('size-2 rounded-full transition-colors', index === activeIndex ? 'bg-brand-primary-cta' : 'bg-surface-neutral-strong')}
+            className={cn('size-2 rounded-full transition-colors sm:size-3', index === activeIndex ? 'bg-brand-primary-cta' : 'bg-surface-neutral-strong')}
           />
         ))}
       </div>
@@ -168,19 +172,19 @@ function ProjectItem({ data, isActive }: { data: Project; isActive: boolean }) {
     <li className="snap-start">
       <Link
         href={`/project/${data.id}`}
-        className={cn('hover:bg-surface-card flex items-center gap-4 rounded-[20px] px-3 py-2 transition-colors sm:gap-6 sm:rounded-[2rem] sm:p-3', isActive ? 'bg-surface-card' : 'bg-surface-elevated')}
+        className={cn('hover:bg-surface-card flex items-center gap-4 rounded-[20px] p-3 transition-colors sm:gap-6 sm:rounded-[2rem]', isActive ? 'bg-surface-card' : 'bg-surface-elevated')}
       >
-        <div className="bg-surface-neutral flex w-14 shrink-0 items-center justify-center self-stretch overflow-hidden rounded-[15px] sm:w-21 sm:rounded-[20px]">
+        <div className="bg-surface-neutral flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl sm:size-(--icon) sm:rounded-[20px]">
           {icon ? <Image src={icon} alt={`${data.title} 아이콘`} width={80} height={80} className="size-full object-cover" /> : <Logo className="size-6" />}
         </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-1 sm:gap-3">
-          <div className="flex items-center gap-3 sm:gap-2">
-            <span className="text-fg-primary text-title-2 truncate sm:text-title-1 sm:font-semibold">{data.title}</span>
-            <Badge tone={data.isActive ? 'brand' : 'neutral'} variant="filled" className="shrink-0 text-caption-2 px-2.5 py-0.5 font-semibold sm:px-3 sm:py-1.5">
+        <div className="sm:short:gap-1 flex min-w-0 flex-1 flex-col gap-3">
+          <div className="flex items-center gap-2">
+            <span className="text-fg-primary text-title-2 sm:text-title-1 sm:short:text-[1.375rem]/7 truncate sm:font-semibold">{data.title}</span>
+            <Badge tone={data.isActive ? 'brand' : 'neutral'} variant="filled" className="text-caption-2 shrink-0 px-2 py-1 font-semibold sm:px-3 sm:py-1.5">
               {data.isActive ? '서비스 이용 가능' : '서비스 종료'}
             </Badge>
           </div>
-          <p className="text-fg-secondary text-body-3 truncate">{data.subTitle}</p>
+          <p className="text-fg-secondary text-caption-3 sm:text-body-3 sm:short:text-base truncate">{data.subTitle}</p>
         </div>
       </Link>
     </li>
