@@ -1,54 +1,48 @@
 'use client';
-import Link from 'next/link';
 import { ScrollIndicator } from './Components';
 import { BackgroundAnimation } from './BackgroundAnimation';
 import { AnimationButton } from 'shared/ui/animation-button';
 import { ScrambleText } from 'shared/animation/ScrambleText';
 import { Mixpanel } from 'shared/utils/mixpanel';
 import { MIXPANEL_EVENTS } from 'shared/constants/mixpanelEvents';
+import { Button } from 'shared/ui/button';
 
 const trackJoinusCtaClick = () => Mixpanel.track(MIXPANEL_EVENTS.JOINUS_LANDING_CTA_CLICK);
 
 export const LandingSection = () => {
   return (
-    <section id="home" className="relative flex h-screen flex-col items-center justify-end gap-7 pb-60 sm:items-start sm:justify-center sm:gap-5 sm:pb-0">
+    <section id="home" className="relative flex h-svh flex-col items-center justify-center gap-16 sm:h-screen sm:items-start">
       <BackgroundAnimation />
-      <h1 aria-label="APP CENTER" className="text-fg-secondary font-product-design pl-2 text-[2.5rem]/10 whitespace-nowrap uppercase sm:text-[7.5rem]/30">
-        <ScrambleText text="APP " />
-        <span className="text-brand-primary-light">
-          <ScrambleText text="CENTER" />
-        </span>
-      </h1>
-      <p className="text-fg-tertiary text-center text-[0.875rem] whitespace-nowrap sm:text-left sm:text-xl/8">
-        {`오랫동안 사용되어 온 앱센터가 정보전산원 산하 `}
-        <br className="sm:hidden" />
-        {`AI 빅데이터 센터에 소속된 IT 이노베이션 랩으로 `}
-        <br className="sm:hidden" />
-        {`명칭이 변경되었습니다.`}
-      </p>
-      <div className="text-fg-tertiary hidden text-[1.875rem]/7.5 sm:inline-block">
-        <span className="text-brand-primary-cta">앱센터</span>는 인천대학교 IT동아리로,
+      <div className="flex flex-col items-center gap-6 sm:items-start sm:gap-8">
+        {/* 모바일은 좌우 여백(40px)을 뺀 폭에 한 줄로 들어가도록 줄인다 */}
+        <h1
+          aria-label="IT INNOVATION LAB"
+          className="text-fg-secondary font-product-design text-[min(2rem,calc((100vw-2.5rem)/11))] leading-none whitespace-nowrap uppercase sm:text-[clamp(2rem,6.25vw,7.5rem)]"
+        >
+          <span className="text-brand-primary-light">
+            <ScrambleText text="IT " />
+          </span>
+          <ScrambleText text="INNOVATION " startIndex={3} />
+          <span className="text-brand-primary-light">
+            <ScrambleText text="LAB" startIndex={14} />
+          </span>
+        </h1>
+        <p className="text-fg-secondary text-body-2 sm:text-title-1 text-center break-keep sm:text-left sm:font-semibold">
+          <span className="text-brand-primary-cta">IT 이노베이션 랩</span>은 인천대학교 학생들이 <br className="sm:hidden" />
+          앱과 서비스를 직접 기획·디자인·개발하는
+          <br />
+          정보전산원 AI 빅데이터 센터 소속 IT 동아리입니다.
+        </p>
       </div>
-      <p className="text-fg-tertiary mb-6 hidden text-center whitespace-pre-line sm:inline-block sm:text-left sm:text-xl/8">
-        {'인천대학교 학생들이 애플리케이션과 서비스를 직접 만드는 공간입니다.\n활동에 필요한 비용의 일부를 소속 기관으로부터 지원받고 있습니다.'}
-      </p>
 
-      {/** 데스크탑인 경우 */}
-      <div className="hidden sm:inline-block">
-        <AnimationButton href="/joinus" prefetch={true} onClick={trackJoinusCtaClick}>
-          <span className="text-fg-tertiary text-[1rem]/4 font-semibold">앱센터 모집 지원하러 가기</span>
+      <div className="flex items-center gap-4">
+        <AnimationButton href="/joinus" prefetch={true} onClick={trackJoinusCtaClick} className="px-5 py-3">
+          <span className="text-brand-primary-cta text-caption-2 sm:text-body-1">지원하러 가기</span>
         </AnimationButton>
+        <Button href="/projectlist" prefetch={true} color="neutral" variant="ghost" size="large" className="text-caption-2 sm:text-body-1 px-5 sm:h-15.5 sm:px-6">
+          프로젝트 둘러보기
+        </Button>
       </div>
-
-      {/** 모바일인 경우 */}
-      <Link
-        href="/joinus"
-        prefetch={true}
-        onClick={trackJoinusCtaClick}
-        className="bg-brand-primary-cta border-line-contrast text-fg-on-brand mt-10 rounded-[60px] border px-8 py-4 text-xl/8 font-semibold whitespace-nowrap drop-shadow-[0_0_48px_#00FFBF66] sm:hidden"
-      >
-        앱센터 모집 지원하러 가기
-      </Link>
 
       <ScrollIndicator />
     </section>

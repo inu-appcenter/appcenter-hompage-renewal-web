@@ -98,7 +98,7 @@ export const FlipedContent = ({ member, groupData }: { member: MemberWithGenerat
         <div className="flex items-center gap-3 text-white sm:gap-4">
           {member.gitRepositoryLink && (
             <a href={member.gitRepositoryLink} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
-              <GitHub className="h-2.5 w-2.5 sm:h-9 sm:w-9" />
+              <GitHub className="h-2.5 w-2.5 text-white sm:h-9 sm:w-9" />
             </a>
           )}
           {member.email && (
