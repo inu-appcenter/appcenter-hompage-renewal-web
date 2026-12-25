@@ -27,7 +27,7 @@ export function DesktopHeader({ mode }: { mode?: string }) {
 
   return (
     <nav className="text-title-2 text-fg-primary hidden flex-1 justify-end sm:flex">
-      <ul className="flex items-center gap-20">
+      <ul className="flex items-center gap-16">
         {NAV_ITEMS.map((item) => {
           const itemId = item.href.split('#')[1];
           const isActive = itemId === undefined ? false : activeId === itemId;
