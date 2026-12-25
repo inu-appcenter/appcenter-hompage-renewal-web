@@ -1,5 +1,4 @@
 'use client';
-import Link from 'next/link';
 import { ScrollIndicator } from './Components';
 import { BackgroundAnimation } from './BackgroundAnimation';
 import { AnimationButton } from 'shared/ui/animation-button';
@@ -12,50 +11,38 @@ const trackJoinusCtaClick = () => Mixpanel.track(MIXPANEL_EVENTS.JOINUS_LANDING_
 
 export const LandingSection = () => {
   return (
-    <section id="home" className="relative flex h-screen flex-col items-center justify-end gap-7 pb-60 sm:items-start sm:justify-center sm:gap-5 sm:pb-0">
+    <section id="home" className="relative flex h-svh flex-col items-center justify-center gap-16 sm:h-screen sm:items-start">
       <BackgroundAnimation />
-      <h1 aria-label="IT INNOVATION LAB" className="text-fg-secondary font-product-design text-[clamp(2rem,6.25vw,7.5rem)] leading-tight whitespace-nowrap uppercase sm:leading-none">
-        <span className="text-brand-primary-light">
-          <ScrambleText text="IT " />
-        </span>
-        <ScrambleText text="INNOVATION " />
-        <span className="text-brand-primary-light">
-          <ScrambleText text="LAB" />
-        </span>
-      </h1>
-      <div className="text-fg-secondary text-title-1 hidden sm:inline-block">
-        <span className="text-brand-primary-cta">IT 이노베이션 랩</span>은 인천대학교 학생들이
-        <br />
-        앱과 서비스를 직접 기획·디자인·개발하는 IT 동아리입니다.
+      <div className="flex flex-col items-center gap-6 sm:items-start sm:gap-8">
+        {/* 모바일은 좌우 여백(40px)을 뺀 폭에 한 줄로 들어가도록 줄인다 */}
+        <h1
+          aria-label="IT INNOVATION LAB"
+          className="text-fg-secondary font-product-design text-[min(2rem,calc((100vw-2.5rem)/11))] leading-none whitespace-nowrap uppercase sm:text-[clamp(2rem,6.25vw,7.5rem)]"
+        >
+          <span className="text-brand-primary-light">
+            <ScrambleText text="IT " />
+          </span>
+          <ScrambleText text="INNOVATION " startIndex={3} />
+          <span className="text-brand-primary-light">
+            <ScrambleText text="LAB" startIndex={14} />
+          </span>
+        </h1>
+        <p className="text-fg-secondary text-body-2 sm:text-title-1 text-center break-keep sm:text-left sm:font-semibold">
+          <span className="text-brand-primary-cta">IT 이노베이션 랩</span>은 인천대학교 학생들이 <br className="sm:hidden" />
+          앱과 서비스를 직접 기획·디자인·개발하는
+          <br />
+          정보전산원 AI 빅데이터 센터 소속 IT 동아리입니다.
+        </p>
       </div>
 
-      <p className="text-fg-caption text-body-4 text-center whitespace-nowrap sm:hidden">
-        {`오랫동안 사용되어 온 앱센터가 정보전산원 산하 `}
-        <br />
-        {`AI 빅데이터 센터에 소속된 IT 이노베이션 랩으로 `}
-        <br />
-        {`명칭이 변경되었습니다.`}
-      </p>
-
-      {/** 데스크탑인 경우 */}
-      <div className="mt-4 hidden items-center gap-4 sm:flex">
-        <AnimationButton href="/joinus" prefetch={true} onClick={trackJoinusCtaClick}>
-          <span className="text-fg-primary text-xl/5 font-semibold">지원하러 가기</span>
+      <div className="flex items-center gap-4">
+        <AnimationButton href="/joinus" prefetch={true} onClick={trackJoinusCtaClick} className="px-5 py-3">
+          <span className="text-brand-primary-cta text-caption-2 sm:text-body-1">지원하러 가기</span>
         </AnimationButton>
-        <Button href="/projectlist" prefetch={true} color="neutral" variant="ghost" size="large" className="h-14">
+        <Button href="/projectlist" prefetch={true} color="neutral" variant="ghost" size="large" className="text-caption-2 sm:text-body-1 px-5 sm:h-15.5 sm:px-6">
           프로젝트 둘러보기
         </Button>
       </div>
-
-      {/** 모바일인 경우 */}
-      <Link
-        href="/joinus"
-        prefetch={true}
-        onClick={trackJoinusCtaClick}
-        className="bg-brand-primary-cta border-line-contrast text-fg-on-brand mt-10 rounded-[60px] border px-8 py-4 text-xl/8 font-semibold whitespace-nowrap drop-shadow-[0_0_48px_#00FFBF66] sm:hidden"
-      >
-        지원하러 가기
-      </Link>
 
       <ScrollIndicator />
     </section>
