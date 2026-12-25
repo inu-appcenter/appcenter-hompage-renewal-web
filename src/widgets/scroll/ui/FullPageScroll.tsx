@@ -9,7 +9,7 @@ interface FullPageScrollProps {
 }
 
 // 헤더 메뉴에 없는 섹션은 어떤 메뉴를 강조할지 지정 ('' = 강조 없음)
-const ACTIVE_MENU: Record<string, string> = { workshop: 'activity', location: '' };
+const ACTIVE_MENU: Record<string, string> = { location: '' };
 
 const scrollToId = (id: string) => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
