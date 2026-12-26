@@ -54,7 +54,7 @@ export const ImageSection = ({ data }: { data: ActivityContent }) => {
               transition={{ delay: index * 0.1 }}
               className="relative h-auto overflow-hidden rounded-md bg-zinc-100 sm:rounded-xl dark:bg-zinc-800"
             >
-              <Image src={url} fill alt="활동 이미지" className="object-cover" quality={75} placeholder="blur" blurDataURL={BLUR_DATA_URL} />
+              <Image src={url} fill alt="활동 이미지" sizes={data.imageUrls.length === 1 ? '100vw' : '50vw'} className="object-cover" quality={75} placeholder="blur" blurDataURL={BLUR_DATA_URL} />
             </motion.div>
           ))}
         </div>

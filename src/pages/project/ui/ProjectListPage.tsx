@@ -26,7 +26,7 @@ export async function ProjectListPage() {
         <span className="text-brand-primary-cta">P</span>roject
       </h1>
 
-      <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-20 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
+      <ul className="mt-8 grid w-full grid-cols-2 gap-3 sm:mt-20 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
         {sortedData.map((item) => (
           <ProjectCard key={item.id} data={item} className="w-full" />
         ))}
