@@ -15,7 +15,7 @@ const CONTACTS = [
 // Figma Footer(4059:55), Footer (Mobile)(4516:2142)
 export const Footer = () => {
   return (
-    <footer className="relative flex w-full flex-col items-start gap-8 px-5 py-20 sm:px-[max(7.5rem,calc((100%-90rem)/2))]">
+    <footer className="relative flex w-full flex-col items-start gap-8 px-5 py-20 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:px-[max(7.5rem,calc((100%-90rem)/2))]">
       <div className="flex flex-col items-start gap-5 sm:gap-6">
         <LogoCombination className="text-fg-subtle h-9 w-auto sm:h-13" />
 
