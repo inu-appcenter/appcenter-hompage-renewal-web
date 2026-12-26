@@ -13,8 +13,8 @@ import { NotifyForm } from './NotifyForm';
 
 export function RecruitingSection({ data }: { data: Recruitment[] }) {
   return (
-    <section id="recruiting" className="flex scroll-mt-40 flex-col gap-6 sm:gap-10">
-      <h2 className="text-fg-primary text-headline-1 sm:text-headline-2">모집 중인 공고</h2>
+    <section id="recruiting" className="flex scroll-mt-40 flex-col gap-6 sm:gap-4">
+      <h2 className="text-fg-primary text-headline-1 sm:text-headline-2 sm:px-3">모집 중인 공고</h2>
 
       {data.length > 0 ? (
         <ul className="flex flex-col gap-4 sm:gap-6">

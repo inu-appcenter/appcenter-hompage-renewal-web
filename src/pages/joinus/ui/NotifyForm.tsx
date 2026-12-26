@@ -25,7 +25,7 @@ export function NotifyForm({ title, description }: { title: string; description:
     <div className="flex flex-col items-center gap-6 text-center sm:gap-10">
       <div className="flex flex-col gap-3">
         <h2 className="text-fg-primary text-title-1">{title}</h2>
-        <p className="text-fg-muted text-body-4">{description}</p>
+        <p className="text-fg-muted text-body-5">{description}</p>
       </div>
 
       <AnimatePresence mode="wait">

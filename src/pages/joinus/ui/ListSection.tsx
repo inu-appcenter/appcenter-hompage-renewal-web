@@ -42,10 +42,10 @@ export function ListSection({ data }: { data: RecruitmentList[] }) {
   };
 
   return (
-    <section className="flex flex-col gap-6 py-20 sm:gap-10 sm:py-30">
-      <div className="flex flex-col gap-4">
+    <section className="flex flex-col gap-6 py-20 sm:gap-8 sm:py-30">
+      <div className="flex flex-col gap-4 sm:px-3">
         <h2 className="text-fg-primary text-headline-2">지난 공고</h2>
-        <p className="text-fg-muted text-body-4">이전 기수가 어떤 분야를 모집했는지 참고해 보세요.</p>
+        <p className="text-fg-muted text-body-5">이전 기수가 어떤 분야를 모집했는지 참고해 보세요.</p>
       </div>
 
       <div className="overflow-hidden">
