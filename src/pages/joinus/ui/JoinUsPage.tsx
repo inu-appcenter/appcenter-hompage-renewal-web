@@ -1,8 +1,8 @@
 import { recruitmentApi } from 'entities/recruitment';
-import { CarouselSection } from './CarouselSection';
-import { EmptyRecruit } from './EmptyRecruit';
 import { ListSection } from './ListSection';
 import { MainSection } from './MainSection';
+import { RecruitingSection } from './RecruitingSection';
+import { NotifyForm } from './NotifyForm';
 
 export function generateMetadata() {
   return {
@@ -29,18 +29,18 @@ export async function JoinUsPage() {
     return b.id - a.id;
   });
 
-  const isRecruiting = sortedData.filter((recruit) => recruit.status === 'RECRUITING');
+  const recruiting = await Promise.all(sortedData.filter((recruit) => recruit.status === 'RECRUITING').map((recruit) => recruitmentApi.getById(recruit.id)));
 
   return (
     <>
-      <MainSection />
-      {data.length > 0 && (
-        <>
-          <CarouselSection data={sortedData} />
-          <ListSection data={sortedData} />
-        </>
+      <MainSection recruitingCount={recruiting.length} />
+      <RecruitingSection data={recruiting} />
+      {data.length > 0 && <ListSection data={sortedData} />}
+      {recruiting.length > 0 && (
+        <section id="notify" className="scroll-mt-40 py-10 sm:p-16">
+          <NotifyForm title="다음 공고도 놓치고 싶지 않다면" description="이메일을 남기면 새 모집이 열릴 때 가장 먼저 알려드릴게요." />
+        </section>
       )}
-      {isRecruiting.length === 0 && <EmptyRecruit />}
     </>
   );
 }
