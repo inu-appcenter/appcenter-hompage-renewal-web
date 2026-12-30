@@ -51,8 +51,8 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
   const { color = 'primary', variant = 'ghost', size = 'large', glow = false, leadingIcon, trailingIcon, className, children, ...rest } = props;
 
   const classes = cn(
-    'relative inline-flex w-fit items-center justify-center gap-2 overflow-hidden rounded-full whitespace-nowrap transition-colors',
-    "before:pointer-events-none before:absolute before:inset-0 before:opacity-0 before:transition-opacity before:content-['']",
+    'relative inline-flex w-fit items-center justify-center gap-2 overflow-hidden rounded-full whitespace-nowrap transition-colors duration-300',
+    "before:pointer-events-none before:absolute before:inset-0 before:opacity-0 before:transition-opacity before:duration-300 before:content-['']",
     'hover:before:opacity-12 active:before:opacity-24 disabled:pointer-events-none disabled:opacity-40',
     SIZE[size],
     COLOR[variant][color],

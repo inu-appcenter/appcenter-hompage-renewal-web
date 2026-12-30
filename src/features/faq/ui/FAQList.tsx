@@ -6,6 +6,8 @@ import { Faq } from 'entities/faq';
 
 import { PART } from 'shared/constants/part';
 import { Part } from 'shared/types/part';
+import { Tab } from 'shared/ui/tab';
+import { cn } from 'shared/utils/cn';
 
 export const FAQList = ({ data }: { data: Faq[] }) => {
   const [selectedCategory, setSelectedCategory] = useState<Part>('Common');
@@ -19,26 +21,16 @@ export const FAQList = ({ data }: { data: Faq[] }) => {
   };
 
   return (
-    <div className="flex flex-col gap-4 sm:gap-7">
-      <div className="flex flex-row gap-3 sm:justify-between">
+    <div className="flex flex-col gap-6 sm:gap-10">
+      <div role="tablist" aria-label="FAQ 카테고리" className="no-scrollbar flex shrink-0 flex-row gap-1 overflow-x-auto sm:gap-5">
         {PART.map((category) => (
-          <button
-            aria-label={`FAQ 카테고리 ${category} 선택`}
-            key={category}
-            className={`relative cursor-pointer rounded-2xl text-[1rem]/4 font-bold transition-all duration-300 sm:text-2xl/6 ${
-              selectedCategory === category ? 'text-brand-primary-cta' : 'text-fg-tertiary hover:text-brand-primary-light'
-            }`}
-            onClick={() => handleCategoryChange(category)}
-          >
+          <Tab key={category} active={selectedCategory === category} onClick={() => handleCategoryChange(category)} className="px-3 sm:px-4">
             {category}
-            {selectedCategory === category && (
-              <motion.div layoutId="underline" className="bg-brand-primary-cta absolute -bottom-1 left-0 h-px w-full" transition={{ type: 'spring', stiffness: 500, damping: 30 }} />
-            )}
-          </button>
+          </Tab>
         ))}
       </div>
 
-      <div className="flex flex-1 flex-col gap-2">
+      <div>
         <AnimatePresence mode="popLayout">
           <motion.div
             key={selectedCategory}
@@ -51,7 +43,7 @@ export const FAQList = ({ data }: { data: Faq[] }) => {
                 transition: { staggerChildren: 0.08 }
               }
             }}
-            className="flex flex-col gap-2"
+            className="flex flex-col gap-2 sm:gap-4"
           >
             {filteredData.map((item, index) => (
               <FAQItem key={index} data={item} isOpen={openId === index} onToggle={() => setOpenId(openId === index ? null : index)} />
@@ -60,7 +52,7 @@ export const FAQList = ({ data }: { data: Faq[] }) => {
         </AnimatePresence>
 
         {filteredData.length === 0 && (
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-10 text-center text-[10px] text-white sm:text-xl/7">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-fg-subtle text-body-5 mt-10 text-center">
             {selectedCategory} 파트의 FAQ가 없습니다.
           </motion.p>
         )}
@@ -84,7 +76,7 @@ const FAQItem = ({ data, isOpen, onToggle }: FAQItemProps) => {
         hidden: { opacity: 0, y: 20 },
         show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } }
       }}
-      className="group flex flex-col text-white"
+      className="bg-surface-elevated group flex flex-col overflow-hidden rounded-[20px]"
     >
       <button
         type="button"
@@ -92,13 +84,16 @@ const FAQItem = ({ data, isOpen, onToggle }: FAQItemProps) => {
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={contentId}
-        className="text-fg-tertiary group-hover:text-brand-primary-light bg-surface-elevated flex w-full cursor-pointer flex-row items-center justify-between gap-2 rounded-lg px-5 py-4 text-left sm:rounded-2xl"
+        className={cn(
+          'flex w-full cursor-pointer flex-row items-center justify-between gap-1 px-3 py-2 text-left transition-colors',
+          isOpen ? 'text-brand-primary-cta' : 'text-fg-tertiary group-hover:text-brand-primary-light'
+        )}
       >
-        <span className="text-[1rem]/6 transition-colors sm:text-xl/7">
-          <span className="text-[28px]/7 font-bold">Q.</span> {data.question}
+        <span className="text-body-4 sm:text-body-2 flex items-center gap-1 break-keep sm:font-medium">
+          <span className="text-title-2">Q.</span> {data.question}
         </span>
-        <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.3 }}>
-          <ChevronDown className="h-6 w-6" aria-hidden="true" />
+        <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.3 }} className="flex size-10 shrink-0 items-center justify-center">
+          <ChevronDown className="size-6 shrink-0" aria-hidden="true" />
         </motion.div>
       </button>
 
@@ -113,8 +108,8 @@ const FAQItem = ({ data, isOpen, onToggle }: FAQItemProps) => {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <p className="flex flex-row items-center gap-3 px-4 py-3 sm:px-14 sm:py-5 sm:text-xl/7">
-              <CornerDownRight className="w-6 shrink-0 sm:w-10" aria-hidden="true" />
+            <p className="text-fg-caption text-body-5 flex flex-row items-start gap-3 px-5 pb-4">
+              <CornerDownRight className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
               {data.answer}
             </p>
           </motion.div>

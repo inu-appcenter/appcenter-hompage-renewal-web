@@ -8,7 +8,8 @@ export const MIXPANEL_EVENTS = {
 export const RECRUITMENT_CARD_SOURCE = {
   CAROUSEL: 'carousel',
   LIST: 'list',
-  OTHER_RECRUITMENTS: 'other_recruitments'
+  OTHER_RECRUITMENTS: 'other_recruitments',
+  FEATURED: 'featured'
 } as const;
 
 export type RecruitmentCardSource = (typeof RECRUITMENT_CARD_SOURCE)[keyof typeof RECRUITMENT_CARD_SOURCE];

@@ -55,7 +55,7 @@ export function ApplyButton({ recruitmentId, title, capacity, applyLink }: { rec
 
   return (
     <AnimationButton target="_blank" rel="noopener noreferrer" href={applyLink} onClick={handleClick}>
-      <div className="text-white sm:text-2xl/6">지원하러 가기</div>
+      <span className="text-white sm:text-2xl/6">지원하러 가기</span>
     </AnimationButton>
   );
 }

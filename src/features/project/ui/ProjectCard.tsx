@@ -1,5 +1,6 @@
 import { Project } from 'entities/project';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Logo } from 'shared/icon/Logo';
 
 export function ProjectCard({ data, className, isActive }: { data: Project; className?: string; isActive?: boolean }) {
@@ -14,8 +15,8 @@ export function ProjectCard({ data, className, isActive }: { data: Project; clas
           : 'border-line-subtle hover:border-brand-primary-cta hover:bg-surface-card hover:-translate-y-2 hover:shadow-[0px_0px_20px_0px_#57FF8544]'
       } ${className}`}
     >
-      {data.images ? (
-        <img src={imageArray[0]} alt="Recruitment Thumbnail" className="h-auto w-full rounded-md object-cover sm:rounded-xl" />
+      {imageArray[0] ? (
+        <Image src={imageArray[0]} alt={`${data.title} 대표 이미지`} width={0} height={0} sizes="(max-width: 639px) 50vw, 410px" className="h-auto w-full rounded-md object-cover sm:rounded-xl" />
       ) : (
         <div className="bg-surface-base flex h-90 w-full items-center justify-center rounded-xl p-4">
           <Logo />

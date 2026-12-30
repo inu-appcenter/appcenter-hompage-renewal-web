@@ -2,6 +2,7 @@
 import { MemberWithGeneration } from 'entities/member';
 import { Dot, FileUser, Mail } from 'lucide-react';
 import { motion } from 'motion/react';
+import Image from 'next/image';
 import { useState } from 'react';
 import { GitHub } from 'shared/icon/GitHub';
 import { Blog } from 'shared/icon/Blog';
@@ -68,9 +69,19 @@ export const MemberCard = ({ member, activeYear }: ItemProps) => {
               <span className="border border-(--part-color) p-1 text-[0.625rem]/2.5 font-medium whitespace-nowrap text-(--part-color)">{groupData.part}</span>
             </div>
             <div className="mt-3 flex flex-row-reverse gap-1 sm:flex-row sm:gap-3">
-              {member.projects.map((project, index) => (
-                <img key={index} src={project.mainImage} alt={project.title} className="bg-surface-muted h-2.5 w-2.5 rounded-[1px] object-cover sm:h-7 sm:w-7 sm:rounded-sm" />
-              ))}
+              {member.projects.map(
+                (project) =>
+                  project.mainImage && (
+                    <Image
+                      key={project.id}
+                      src={project.mainImage}
+                      alt={project.title}
+                      width={28}
+                      height={28}
+                      className="bg-surface-muted h-2.5 w-2.5 rounded-[1px] object-cover sm:h-7 sm:w-7 sm:rounded-sm"
+                    />
+                  )
+              )}
             </div>
           </div>
         </div>
@@ -98,7 +109,7 @@ export const FlipedContent = ({ member, groupData }: { member: MemberWithGenerat
         <div className="flex items-center gap-3 text-white sm:gap-4">
           {member.gitRepositoryLink && (
             <a href={member.gitRepositoryLink} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
-              <GitHub className="h-2.5 w-2.5 sm:h-9 sm:w-9" />
+              <GitHub className="h-2.5 w-2.5 text-white sm:h-9 sm:w-9" />
             </a>
           )}
           {member.email && (

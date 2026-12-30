@@ -44,6 +44,7 @@
   },
   "devDependencies": {
     "@eslint/compat": "^2.0.0",
+    "@eslint/js": "^9.39.4",
     "@opennextjs/cloudflare": "^1.18.0",
     "@tailwindcss/postcss": "^4",
     "@tailwindcss/typography": "^0.5.19",

@@ -51,7 +51,7 @@ export function SignInPage() {
   const passwordError = errors.password ?? (mutation.isError ? MISMATCH_MESSAGE : undefined);
 
   return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center px-6 pt-30 pb-16 sm:min-h-0 sm:pt-71.75 sm:pb-30.5">
+    <div className="flex min-h-screen w-full flex-col items-center justify-center px-6 pt-30 pb-16 sm:min-h-0 sm:pt-51">
       <Suspense fallback={null}>
         <AuthErrorHandler setLoginType={setLoginType} />
       </Suspense>
@@ -64,26 +64,25 @@ export function SignInPage() {
           <p className="text-body-5 text-fg-caption">IT Innovation LAB {loginType === 'member' ? '구성원' : '관리자'} 계정으로 로그인하세요</p>
         </div>
 
-        <form onSubmit={onSubmit} noValidate className="flex w-full flex-col items-center gap-6">
-          <SegmentedControl
-            aria-label="로그인 유형"
-            options={LOGIN_TABS}
-            value={loginType}
-            onChange={(value) => {
-              setLoginType(value);
-              setErrors({});
-              resetServerError();
-            }}
-          />
+        <form onSubmit={onSubmit} noValidate className="flex w-full flex-col items-center gap-10">
+          <div className="flex w-full flex-col items-center gap-4">
+            <SegmentedControl
+              aria-label="로그인 유형"
+              options={LOGIN_TABS}
+              value={loginType}
+              onChange={(value) => {
+                setLoginType(value);
+                setErrors({});
+                resetServerError();
+              }}
+            />
 
-          <div className="flex w-full flex-col gap-5">
-            <div className="flex flex-col gap-2">
+            <div className="flex w-full flex-col gap-2">
               <label htmlFor="login-id" className="text-caption-2 text-fg-subtle pl-3">
                 ID
               </label>
               <TextField
                 id="login-id"
-                shape="pill"
                 icon={<User />}
                 type="text"
                 autoComplete="username"
@@ -100,13 +99,12 @@ export function SignInPage() {
               />
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex w-full flex-col gap-2">
               <label htmlFor="login-password" className="text-caption-2 text-fg-subtle pl-3">
                 Password
               </label>
               <TextField
                 id="login-password"
-                shape="pill"
                 icon={<Lock />}
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"

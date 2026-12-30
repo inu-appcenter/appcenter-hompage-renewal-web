@@ -81,6 +81,13 @@ button {
   }
 }
 
+/* 노트북처럼 세로가 짧은 데스크톱 화면 */
+@custom-variant short {
+  @media (min-width: 40rem) and (max-height: 1000px) {
+    @slot;
+  }
+}
+
 @theme {
   /* 디자인시스템 색상표 시작*/
   --color-brand-primary: var(--mint-400);
