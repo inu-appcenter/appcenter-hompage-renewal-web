@@ -36,8 +36,8 @@ export const LandingSection = () => {
       </div>
 
       <div className="flex items-center gap-4">
-        <AnimationButton href="/joinus" prefetch={true} onClick={trackJoinusCtaClick} className="px-5 py-3">
-          <span className="text-brand-primary-cta text-caption-2 sm:text-body-1">지원하러 가기</span>
+        <AnimationButton href="/joinus" prefetch={true} onClick={trackJoinusCtaClick} className="text-brand-primary-cta text-caption-2 sm:text-body-1 px-5 py-3 sm:h-15.5 sm:px-8">
+          지원하러 가기
         </AnimationButton>
         <Button href="/projectlist" prefetch={true} color="neutral" variant="ghost" size="large" className="text-caption-2 sm:text-body-1 px-5 sm:h-15.5 sm:px-6">
           프로젝트 둘러보기
