@@ -82,6 +82,8 @@ const CardCarousel = ({ data }: { data: CardData[] }) => {
       autoScrollOptions={scrollOptions}
       pauseOnIntersection={false}
       className="left-1/2 w-screen -translate-x-1/2 py-0 sm:gap-10"
+      // 양 끝 20%를 배경으로 흐려지게 (Figma Carousel-FadeGradient 4604:6249)
+      viewportClassName="mask-x-from-80% mask-x-to-100%"
       // 간격을 margin으로 두면 embla가 간격 변화를 감지하지 못해 사진이 겹칠 수 있어 padding으로 둔다
       trackClassName=""
       slideClassName="shrink-0 pr-3 sm:pr-4"

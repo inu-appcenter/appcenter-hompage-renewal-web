@@ -17,6 +17,7 @@ interface CarouselProps<T> {
   pauseOnIntersection?: boolean;
   showTrackButton?: boolean;
   className?: string;
+  viewportClassName?: string;
   trackClassName?: string;
   slideClassName?: string;
   overflow?: boolean;
@@ -35,6 +36,7 @@ export const Carousel = <T,>({
   pauseOnIntersection = true,
   showTrackButton = true,
   className,
+  viewportClassName,
   trackClassName = 'gap-4 px-4',
   slideClassName = '',
   overflow = true,
@@ -99,7 +101,7 @@ export const Carousel = <T,>({
 
   return (
     <div ref={containerRef} className={cn('relative flex flex-col py-6', className)}>
-      <div ref={emblaRef} className={cn('overflow-hidden', !overflow && 'overflow-visible')}>
+      <div ref={emblaRef} className={cn('overflow-hidden', !overflow && 'overflow-visible', viewportClassName)}>
         <ul className={cn('flex', trackClassName)}>
           {slides.map((item, index) => (
             <li key={index} className={slideClassName} aria-hidden={index >= data.length || undefined}>
